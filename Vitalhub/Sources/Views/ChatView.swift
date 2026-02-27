@@ -95,6 +95,7 @@ struct ChatView: View {
 
 struct ChatBubble: View {
     let message: ChatMessage
+    @State private var isPulsing = false
 
     var body: some View {
         HStack {
@@ -113,6 +114,11 @@ struct ChatBubble: View {
                         .padding(8)
                         .background(Color.white.opacity(0.2))
                         .clipShape(Circle())
+                        .scaleEffect(isPulsing ? 1.1 : 1.0)
+                        .animation(.easeInOut(duration: 1.5).repeatCount(4, autoreverses: true), value: isPulsing)
+                        .onAppear {
+                            isPulsing = true
+                        }
 
                     Text(message.content)
                         .padding()
