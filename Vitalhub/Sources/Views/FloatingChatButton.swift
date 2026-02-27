@@ -41,6 +41,8 @@ struct FloatingChatButton: View {
                     .padding(.trailing, 20)
                     .padding(.bottom, 20)
                     .offset(x: isExpanded ? 100 : 0) // Hide when chat is open
+                    .accessibilityLabel("Open AI Chat Assistant")
+                    .accessibilityHint("Double tap to start a conversation with Cobby")
                 }
             }
         }
