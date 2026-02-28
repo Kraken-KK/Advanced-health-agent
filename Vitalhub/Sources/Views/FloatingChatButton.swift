@@ -3,6 +3,7 @@ import SwiftUI
 struct FloatingChatButton: View {
     @State private var isExpanded: Bool = false
     @State private var chatOffset: CGSize = .zero
+    @State private var isBreathing: Bool = false
 
     var body: some View {
         ZStack {
@@ -35,12 +36,19 @@ struct FloatingChatButton: View {
                                             endPoint: .bottomTrailing
                                         )
                                     )
-                                    .shadow(color: Color.blue.opacity(0.4), radius: 10, x: 0, y: 5)
+                                    .shadow(color: Color.blue.opacity(isBreathing ? 0.6 : 0.3), radius: isBreathing ? 15 : 8, x: 0, y: 5)
+                                    .scaleEffect(isBreathing ? 1.05 : 1.0)
                             )
                     }
+                    .accessibilityLabel("Open Cobby Chat")
                     .padding(.trailing, 20)
                     .padding(.bottom, 20)
                     .offset(x: isExpanded ? 100 : 0) // Hide when chat is open
+                    .onAppear {
+                        withAnimation(.easeInOut(duration: 2.0).repeatForever(autoreverses: true)) {
+                            isBreathing.toggle()
+                        }
+                    }
                 }
             }
         }
