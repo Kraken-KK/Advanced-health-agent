@@ -37,6 +37,7 @@ struct FloatingChatButton: View {
                                     )
                                     .shadow(color: Color.blue.opacity(0.4), radius: 10, x: 0, y: 5)
                             )
+                            .accessibilityLabel("Open chat")
                     }
                     .padding(.trailing, 20)
                     .padding(.bottom, 20)

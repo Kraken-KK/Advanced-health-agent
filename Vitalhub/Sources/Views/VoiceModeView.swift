@@ -21,6 +21,7 @@ struct VoiceModeView: View {
                         Image(systemName: "xmark.circle.fill")
                             .font(.largeTitle)
                             .foregroundColor(.white.opacity(0.6))
+                            .accessibilityLabel("Close")
                     }
                     .padding()
                 }
@@ -42,6 +43,7 @@ struct VoiceModeView: View {
                     Image(systemName: "waveform")
                         .font(.system(size: 80))
                         .foregroundColor(.white)
+                        .accessibilityLabel("Waveform visualizer")
                 }
                 .onAppear {
                     pulseAmount = 1.2
@@ -65,6 +67,7 @@ struct VoiceModeView: View {
                             .foregroundColor(.white)
                             .padding()
                             .background(Circle().fill(Color.white.opacity(0.2)))
+                            .accessibilityLabel("Mute")
                     }
 
                     Button(action: {
@@ -78,6 +81,7 @@ struct VoiceModeView: View {
                             .foregroundColor(.white)
                             .padding(25)
                             .background(Circle().fill(Color.red.opacity(0.8)))
+                            .accessibilityLabel("End call")
                     }
 
                     Button(action: {
@@ -88,6 +92,7 @@ struct VoiceModeView: View {
                             .foregroundColor(.white)
                             .padding()
                             .background(Circle().fill(Color.white.opacity(0.2)))
+                            .accessibilityLabel("Speaker")
                     }
                 }
                 .padding(.bottom, 60)
