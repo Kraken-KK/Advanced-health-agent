@@ -25,7 +25,13 @@ class AIService: ObservableObject {
     static let shared = AIService()
 
     // Replace with your actual API key handling mechanism (e.g., from a plist or environment variable)
-    private let apiKey = "YOUR_GEMINI_API_KEY"
+    private var apiKey: String {
+        guard let key = Bundle.main.infoDictionary?["GeminiAPIKey"] as? String else {
+            print("⚠️ WARNING: GeminiAPIKey not found in Info.plist. AIService will fail.")
+            return ""
+        }
+        return key
+    }
     private let modelName = "gemini-2.5-flash"
     private let baseURL = "https://generativelanguage.googleapis.com/v1beta/models"
 

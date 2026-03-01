@@ -1,0 +1,4 @@
+## 2024-05-20 - Fix Hardcoded API Keys
+**Vulnerability:** The Gemini API key and ElevenLabs API key were hardcoded as plain string variables within `AIService.swift` and `VoiceService.swift`, making them highly susceptible to unauthorized access and exposure if the source code was ever compromised or shared.
+**Learning:** Hardcoded secrets violate fundamental security coding standards. This issue existed likely due to a lack of awareness or oversight during initial development, specifically a missed step in implementing standard iOS key management via Info.plist and Bundle.
+**Prevention:** Always use environment-specific configuration files or proper key management like `Bundle.main.infoDictionary` for API keys rather than embedding them directly in source code. Do not accept PRs with secrets in code.

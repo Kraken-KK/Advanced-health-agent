@@ -40,7 +40,6 @@ To run this project:
     -   `NSLocationWhenInUseUsageDescription`: "We use your location to provide local recommendations."
     -   `NSMicrophoneUsageDescription`: "We use the microphone for voice conversations with Cobby."
     -   `NSSpeechRecognitionUsageDescription`: "We use speech recognition to understand your voice commands."
-4.  **API Keys**:
-    -   Add your **Gemini API Key** in `Services/AIService.swift`.
-    -   Add your **ElevenLabs API Key** in `Services/VoiceService.swift`.
-5.  Build and run on a physical device (HealthKit does not fully work on the simulator without mock data).
+    -   `GeminiAPIKey`: Add your **Gemini API Key**.
+    -   `ElevenLabsAPIKey`: Add your **ElevenLabs API Key**.
+4.  Build and run on a physical device (HealthKit does not fully work on the simulator without mock data).
