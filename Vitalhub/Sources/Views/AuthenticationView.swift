@@ -50,11 +50,13 @@ struct AuthenticationView: View {
                         .padding()
                         .background(Theme.glassGradient)
                         .cornerRadius(Theme.cornerRadius)
+                        .opacity((email.isEmpty || password.isEmpty) ? 0.6 : 1.0)
                         .overlay(
                             RoundedRectangle(cornerRadius: Theme.cornerRadius)
                                 .stroke(Color.white.opacity(0.5), lineWidth: 1)
                         )
                 }
+                .disabled(email.isEmpty || password.isEmpty)
                 .padding(.horizontal)
 
                 Button(action: {

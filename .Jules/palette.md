@@ -1,0 +1,3 @@
+## 2024-05-18 - Accessibility Labels for Icon-Only Buttons and Form Validation Feedback
+**Learning:** SwiftUI icon-only buttons (like `Image(systemName: ...)`) lack default descriptive labels for screen readers. VoiceOver often reads "button" or an unintuitive system name if missing. Similarly, users can be confused if submit buttons in forms remain active but do nothing when required fields are empty.
+**Action:** Always append `.accessibilityLabel("Descriptive text")` directly onto the `Button` or its content for icon-only implementations. Use `.disabled(!isValid)` on form submit buttons combined with a visual cue like `.opacity(!isValid ? 0.6 : 1.0)` to clearly indicate when user input is still required.
