@@ -30,7 +30,10 @@ struct ReportsView: View {
             .padding()
         }
         .onAppear {
-            generateReport()
+            // ⚡ Bolt: Cache AI API call to prevent redundant network requests on tab switch
+            if report == "Generating your personalized health report..." {
+                generateReport()
+            }
         }
     }
 

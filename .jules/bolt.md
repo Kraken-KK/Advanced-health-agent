@@ -1,0 +1,3 @@
+## 2024-05-24 - AI API Caching on Tab View Navigation
+**Learning:** In SwiftUI, `TabView` frequently re-evaluates and triggers `.onAppear` when switching between tabs. For views like `ReportsView` and `DietPlannerView` that fetch expensive data (e.g., Gemini API calls) on appearance, this causes redundant network requests, draining battery, incurring API costs, and creating unnecessary loading delays.
+**Action:** When fetching expensive data in `.onAppear` inside a `TabView`, always implement a basic state check (like `if report == "Generating..."`) to prevent redundant calls if the data is already loaded.
