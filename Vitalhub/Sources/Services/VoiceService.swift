@@ -6,7 +6,13 @@ class VoiceService: NSObject, ObservableObject, SFSpeechRecognizerDelegate {
     static let shared = VoiceService()
 
     // ElevenLabs Configuration
-    private let apiKey = "YOUR_ELEVENLABS_API_KEY"
+    private var apiKey: String {
+        guard let key = Bundle.main.infoDictionary?["ElevenLabsAPIKey"] as? String else {
+            print("⚠️ WARNING: ElevenLabsAPIKey not found in Info.plist. VoiceService will fail.")
+            return ""
+        }
+        return key
+    }
     private let voiceID = "21m00Tcm4TlvDq8ikWAM"
     private let baseURL = "https://api.elevenlabs.io/v1/text-to-speech"
 
