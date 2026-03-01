@@ -55,12 +55,14 @@ struct ChatView: View {
                 // Input Area
                 HStack {
                     Button(action: {
+                        HapticsManager.shared.selectionChanged()
                         isVoiceMode = true
                     }) {
                         Image(systemName: "mic.fill")
                             .font(.title2)
                             .foregroundColor(.blue)
                     }
+                    .accessibilityLabel("Voice input")
 
                     TextField("Ask Cobby anything...", text: $viewModel.userInput)
                         .padding(10)
@@ -69,13 +71,17 @@ struct ChatView: View {
                         .foregroundColor(.primary)
 
                     Button(action: {
+                        HapticsManager.shared.impact(style: .light)
                         viewModel.sendMessage()
                     }) {
                         Image(systemName: "arrow.up.circle.fill")
                             .font(.title)
                             .foregroundColor(viewModel.userInput.isEmpty ? .gray : .blue)
+                            .scaleEffect(viewModel.userInput.isEmpty ? 0.9 : 1.1)
+                            .animation(.spring(response: 0.3, dampingFraction: 0.6), value: viewModel.userInput.isEmpty)
                     }
                     .disabled(viewModel.userInput.isEmpty)
+                    .accessibilityLabel("Send message")
                 }
                 .padding()
                 .background(Theme.glassGradient)
