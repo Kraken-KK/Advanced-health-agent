@@ -37,7 +37,10 @@ struct DietPlannerView: View {
             .padding()
         }
         .onAppear {
-            generateDietPlan()
+            // ⚡ Bolt: Cache AI API call to prevent redundant network requests on tab switch
+            if dietPlan == "Generating your personalized diet plan..." {
+                generateDietPlan()
+            }
         }
     }
 
