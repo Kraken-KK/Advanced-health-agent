@@ -3,6 +3,7 @@ import SwiftUI
 struct DietPlannerView: View {
     @State private var dietPlan: String = "Generating your personalized diet plan..."
     @State private var isLoading = true
+    @State private var hasLoaded = false
 
     var body: some View {
         ScrollView {
@@ -37,7 +38,9 @@ struct DietPlannerView: View {
             .padding()
         }
         .onAppear {
-            generateDietPlan()
+            if !hasLoaded {
+                generateDietPlan()
+            }
         }
     }
 
@@ -53,6 +56,7 @@ struct DietPlannerView: View {
                 switch result {
                 case .success(let text):
                     self.dietPlan = text
+                    self.hasLoaded = true
                 case .failure(let error):
                     self.dietPlan = "Failed to generate plan: \(error.localizedDescription)"
                 }
