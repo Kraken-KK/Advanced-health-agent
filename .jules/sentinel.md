@@ -1,0 +1,4 @@
+## 2024-05-24 - Hardcoded API Keys in Service Classes
+**Vulnerability:** Found hardcoded placeholder API keys ("YOUR_GEMINI_API_KEY", "YOUR_ELEVENLABS_API_KEY") directly in `AIService` and `VoiceService` source files. Committing these exposes sensitive credentials to version control.
+**Learning:** External API dependencies and their configurations were being initialized with hardcoded strings in the source code. This bypasses secure secret management and increases the risk of credential leakage in public or shared repositories.
+**Prevention:** Always retrieve sensitive configuration like API keys dynamically at runtime using `Bundle.main.infoDictionary` (backed by Info.plist) or appropriate environment variables. Ensure the application fails securely (e.g., handles the missing key error gracefully) if the keys are not present in the runtime environment.
