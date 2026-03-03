@@ -3,6 +3,7 @@ import SwiftUI
 struct DietPlannerView: View {
     @State private var dietPlan: String = "Generating your personalized diet plan..."
     @State private var isLoading = true
+    @State private var hasLoaded = false
 
     var body: some View {
         ScrollView {
@@ -37,7 +38,12 @@ struct DietPlannerView: View {
             .padding()
         }
         .onAppear {
-            generateDietPlan()
+            // ⚡ Bolt Optimization: Prevent redundant API calls on tab switch
+            // TabView triggers .onAppear every time the user switches tabs.
+            // Guarding the expensive operation ensures it's only executed once per session.
+            if !hasLoaded {
+                generateDietPlan()
+            }
         }
     }
 
@@ -50,6 +56,7 @@ struct DietPlannerView: View {
         AIService.shared.generateDietPlan(goals: goals, preferences: preferences) { result in
             DispatchQueue.main.async {
                 self.isLoading = false
+                self.hasLoaded = true
                 switch result {
                 case .success(let text):
                     self.dietPlan = text
