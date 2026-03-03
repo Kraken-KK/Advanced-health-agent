@@ -28,6 +28,7 @@ struct ChatView: View {
                             .font(.title)
                             .foregroundColor(.gray)
                     }
+                    .accessibilityLabel("Close Chat")
                 }
                 .padding()
                 .background(Theme.glassGradient)
@@ -61,6 +62,7 @@ struct ChatView: View {
                             .font(.title2)
                             .foregroundColor(.blue)
                     }
+                    .accessibilityLabel("Switch to Voice Mode")
 
                     TextField("Ask Cobby anything...", text: $viewModel.userInput)
                         .padding(10)
@@ -75,6 +77,7 @@ struct ChatView: View {
                             .font(.title)
                             .foregroundColor(viewModel.userInput.isEmpty ? .gray : .blue)
                     }
+                    .accessibilityLabel("Send Message")
                     .disabled(viewModel.userInput.isEmpty)
                 }
                 .padding()
