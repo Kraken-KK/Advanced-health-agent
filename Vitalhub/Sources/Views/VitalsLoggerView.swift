@@ -9,6 +9,12 @@ struct VitalsLoggerView: View {
     @State private var alertMessage = ""
     @State private var showAlert = false
 
+    var isValid: Bool {
+        return (Double(systolic) != nil && Double(diastolic) != nil) ||
+               Double(bloodSugar) != nil ||
+               Double(temperature) != nil
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -75,6 +81,8 @@ struct VitalsLoggerView: View {
                 .background(Theme.glassGradient)
                 .cornerRadius(10)
                 .padding(.top)
+                .disabled(!isValid)
+                .opacity(isValid ? 1.0 : 0.6)
 
                 Spacer()
             }

@@ -4,6 +4,10 @@ struct CalorieTrackerView: View {
     @State private var calories: String = ""
     @State private var mealName: String = ""
 
+    var isValid: Bool {
+        return !mealName.isEmpty && Double(calories) != nil
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -39,10 +43,11 @@ struct CalorieTrackerView: View {
                             .fontWeight(.bold)
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(Color.green.opacity(0.6))
+                            .background(Color.green.opacity(isValid ? 0.6 : 0.3))
                             .cornerRadius(10)
                             .foregroundColor(.white)
                     }
+                    .disabled(!isValid)
                 }
                 .padding()
                 .glassEffect()
