@@ -1,0 +1,4 @@
+## 2024-05-24 - API Keys Stored as Plain Text in Source Code
+**Vulnerability:** Hardcoded API keys (Gemini API and ElevenLabs API) were found directly in the source code inside `AIService.swift` and `VoiceService.swift`.
+**Learning:** API keys and sensitive configuration must be retrieved dynamically via `Bundle.main.infoDictionary` rather than hardcoded in source files or using `ProcessInfo.processInfo.environment`. Hardcoded secrets can easily be leaked if source code is exposed.
+**Prevention:** Always use secure retrieval mechanisms like pulling from the Info.plist (and injecting securely via build processes) and ensure the application can handle missing keys securely by failing gracefully.
