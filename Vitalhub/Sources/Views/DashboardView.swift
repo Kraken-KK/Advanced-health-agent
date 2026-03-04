@@ -86,9 +86,15 @@ struct DashboardView: View {
                 // Quick Actions
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 15) {
-                        QuickActionCard(title: "Log Water", icon: "drop.fill", color: .blue)
-                        QuickActionCard(title: "Log Meal", icon: "fork.knife", color: .green)
-                        QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple)
+                        QuickActionCard(title: "Log Water", icon: "drop.fill", color: .blue) {
+                            HapticsManager.shared.impact(style: .light)
+                        }
+                        QuickActionCard(title: "Log Meal", icon: "fork.knife", color: .green) {
+                            HapticsManager.shared.impact(style: .light)
+                        }
+                        QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple) {
+                            HapticsManager.shared.impact(style: .light)
+                        }
                     }
                     .padding(.horizontal)
                 }
@@ -123,26 +129,31 @@ struct QuickActionCard: View {
     let title: String
     let icon: String
     let color: Color
+    let action: () -> Void
 
     var body: some View {
-        VStack {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundColor(color)
-                .padding(10)
-                .background(color.opacity(0.2))
-                .clipShape(Circle())
+        Button(action: action) {
+            VStack {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .foregroundColor(color)
+                    .padding(10)
+                    .background(color.opacity(0.2))
+                    .clipShape(Circle())
 
-            Text(title)
-                .font(.caption)
-                .fontWeight(.medium)
+                Text(title)
+                    .font(.caption)
+                    .fontWeight(.medium)
+            }
+            .padding()
+            .background(Color.white.opacity(0.1))
+            .cornerRadius(15)
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(Color.white.opacity(0.2), lineWidth: 1)
+            )
         }
-        .padding()
-        .background(Color.white.opacity(0.1))
-        .cornerRadius(15)
-        .overlay(
-            RoundedRectangle(cornerRadius: 15)
-                .stroke(Color.white.opacity(0.2), lineWidth: 1)
-        )
+        .buttonStyle(MicroInteractionButtonStyle())
+        .accessibilityLabel(title)
     }
 }
