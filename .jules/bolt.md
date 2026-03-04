@@ -1,0 +1,3 @@
+## 2024-05-24 - Redundant .onAppear triggers in TabView
+**Learning:** In SwiftUI, `TabView` triggers `.onAppear` on a view every single time the user switches to that tab, not just the first time it is rendered. This causes performance issues and redundant network requests if expensive operations are placed directly inside `.onAppear` without any checks.
+**Action:** When using `.onAppear` within views inside a `TabView`, always guard expensive operations (like API calls) with a state check (e.g., `@State private var hasLoadedInitialData = false`) to ensure they only execute once.

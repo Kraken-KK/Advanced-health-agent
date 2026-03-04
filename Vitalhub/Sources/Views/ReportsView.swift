@@ -3,6 +3,7 @@ import SwiftUI
 struct ReportsView: View {
     @State private var report: String = "Generating your personalized health report..."
     @State private var isLoading = true
+    @State private var hasLoadedInitialData = false
 
     var body: some View {
         ScrollView {
@@ -30,7 +31,13 @@ struct ReportsView: View {
             .padding()
         }
         .onAppear {
-            generateReport()
+            // Performance Optimization: Prevent redundant API calls when switching tabs
+            // TabView triggers .onAppear every time the tab is switched to.
+            // We guard the initial data load with a state check to ensure it only runs once.
+            if !hasLoadedInitialData {
+                generateReport()
+                hasLoadedInitialData = true
+            }
         }
     }
 

@@ -3,6 +3,7 @@ import SwiftUI
 struct DietPlannerView: View {
     @State private var dietPlan: String = "Generating your personalized diet plan..."
     @State private var isLoading = true
+    @State private var hasLoadedInitialData = false
 
     var body: some View {
         ScrollView {
@@ -37,7 +38,13 @@ struct DietPlannerView: View {
             .padding()
         }
         .onAppear {
-            generateDietPlan()
+            // Performance Optimization: Prevent redundant API calls when switching tabs
+            // TabView triggers .onAppear every time the tab is switched to.
+            // We guard the initial data load with a state check to ensure it only runs once.
+            if !hasLoadedInitialData {
+                generateDietPlan()
+                hasLoadedInitialData = true
+            }
         }
     }
 
