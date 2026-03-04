@@ -6,7 +6,9 @@ class VoiceService: NSObject, ObservableObject, SFSpeechRecognizerDelegate {
     static let shared = VoiceService()
 
     // ElevenLabs Configuration
-    private let apiKey = "YOUR_ELEVENLABS_API_KEY"
+    private var apiKey: String {
+        return Bundle.main.infoDictionary?["ELEVENLABS_API_KEY"] as? String ?? ""
+    }
     private let voiceID = "21m00Tcm4TlvDq8ikWAM"
     private let baseURL = "https://api.elevenlabs.io/v1/text-to-speech"
 
@@ -31,6 +33,12 @@ class VoiceService: NSObject, ObservableObject, SFSpeechRecognizerDelegate {
     // MARK: - Text to Speech (ElevenLabs)
 
     func speak(text: String) {
+        let currentKey = apiKey
+        guard !currentKey.isEmpty else {
+            print("Missing ElevenLabs API Key in Info.plist")
+            return
+        }
+
         // Stop listening if we are about to speak
         if isListening {
             stopListening()
@@ -40,7 +48,7 @@ class VoiceService: NSObject, ObservableObject, SFSpeechRecognizerDelegate {
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.addValue(apiKey, forHTTPHeaderField: "xi-api-key")
+        request.addValue(currentKey, forHTTPHeaderField: "xi-api-key")
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
         request.addValue("audio/mpeg", forHTTPHeaderField: "Accept")
 
