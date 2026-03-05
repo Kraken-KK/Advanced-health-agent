@@ -1,0 +1,3 @@
+## 2026-03-05 - TabView .onAppear Redundant Execution
+**Learning:** In SwiftUI, `.onAppear` modifiers inside a `TabView` are triggered every time a user switches to that tab. If expensive operations (like network requests or AI processing) are placed directly in `.onAppear`, they will redundantly execute on every tab switch, causing unnecessary CPU usage, battery drain, and network traffic.
+**Action:** Always guard expensive operations inside `.onAppear` with a state check (e.g., `@State private var hasLoaded = false`) to ensure they only execute once per view lifecycle, unless data refreshing on every tab switch is explicitly required.
