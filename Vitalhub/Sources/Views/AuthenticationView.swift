@@ -55,6 +55,7 @@ struct AuthenticationView: View {
                                 .stroke(Color.white.opacity(0.5), lineWidth: 1)
                         )
                 }
+                .buttonStyle(MicroBounceButtonStyle())
                 .padding(.horizontal)
 
                 Button(action: {
@@ -64,6 +65,7 @@ struct AuthenticationView: View {
                     Text(isLogin ? "Don't have an account? Sign Up" : "Already have an account? Login")
                         .foregroundColor(.primary)
                 }
+                .buttonStyle(MicroBounceButtonStyle())
             }
             .padding()
             .glassEffect()

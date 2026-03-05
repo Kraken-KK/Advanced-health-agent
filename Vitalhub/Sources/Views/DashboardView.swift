@@ -29,6 +29,7 @@ struct DashboardView: View {
                             HStack {
                                 Image(systemName: "flame.fill")
                                     .foregroundColor(.orange)
+                                    .symbolEffect(.pulse, options: .repeating)
                                 Text("\(Int(healthKitManager.activeEnergy)) kcal")
                                     .font(.title2)
                                     .fontWeight(.bold)
@@ -41,6 +42,7 @@ struct DashboardView: View {
                             HStack {
                                 Image(systemName: "figure.walk")
                                     .foregroundColor(.green)
+                                    .symbolEffect(.bounce, options: .repeating)
                                 Text("\(healthKitManager.stepCount)")
                                     .font(.title2)
                                     .fontWeight(.bold)
@@ -60,6 +62,7 @@ struct DashboardView: View {
                     HStack {
                         Image(systemName: "heart.fill")
                             .foregroundColor(.red)
+                            .symbolEffect(.pulse, options: .repeating)
                         Text("Heart Rate")
                             .font(.headline)
                         Spacer()
