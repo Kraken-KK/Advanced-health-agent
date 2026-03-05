@@ -55,6 +55,8 @@ struct AuthenticationView: View {
                                 .stroke(Color.white.opacity(0.5), lineWidth: 1)
                         )
                 }
+                .disabled(email.isEmpty || password.isEmpty)
+                .opacity(email.isEmpty || password.isEmpty ? 0.6 : 1.0)
                 .padding(.horizontal)
 
                 Button(action: {
