@@ -3,6 +3,7 @@ import SwiftUI
 struct DietPlannerView: View {
     @State private var dietPlan: String = "Generating your personalized diet plan..."
     @State private var isLoading = true
+    @State private var hasLoaded = false
 
     var body: some View {
         ScrollView {
@@ -37,11 +38,15 @@ struct DietPlannerView: View {
             .padding()
         }
         .onAppear {
-            generateDietPlan()
+            if !hasLoaded {
+                generateDietPlan()
+            }
         }
     }
 
     func generateDietPlan() {
+        // Performance: Prevent redundant API calls on tab switches
+        hasLoaded = true
         isLoading = true
         // Mock preferences
         let goals = "Lose 2kg in 1 month"

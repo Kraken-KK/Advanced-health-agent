@@ -1,0 +1,3 @@
+## 2025-03-06 - Prevent Redundant API Calls in TabView
+**Learning:** When using `TabView` in SwiftUI, the `.onAppear` modifier is triggered *every time* a user switches to that tab. If expensive operations (like network requests or AI generation) are placed directly inside `.onAppear` without a guard, they will execute redundantly on every tab switch, causing massive performance issues and wasting API quota.
+**Action:** Always wrap expensive operations inside `.onAppear` with a state check (e.g., `@State private var hasLoaded = false`) to ensure they only execute once, or implement proper caching logic if fresh data is needed periodically.
