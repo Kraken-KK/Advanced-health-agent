@@ -24,8 +24,6 @@ struct GeminiCandidate: Codable {
 class AIService: ObservableObject {
     static let shared = AIService()
 
-    // Replace with your actual API key handling mechanism (e.g., from a plist or environment variable)
-    private let apiKey = "YOUR_GEMINI_API_KEY"
     private let modelName = "gemini-2.5-flash"
     private let baseURL = "https://generativelanguage.googleapis.com/v1beta/models"
 
@@ -34,6 +32,11 @@ class AIService: ObservableObject {
     private init() {}
 
     func generateResponse(prompt: String, context: String, completion: @escaping (Result<String, Error>) -> Void) {
+        guard let apiKey = Configuration.geminiAPIKey, !apiKey.isEmpty else {
+            completion(.failure(NSError(domain: "Missing API Key", code: 1, userInfo: [NSLocalizedDescriptionKey: "Gemini API Key is missing or invalid in Configuration."])))
+            return
+        }
+
         guard let url = URL(string: "\(baseURL)/\(modelName):generateContent?key=\(apiKey)") else {
             completion(.failure(NSError(domain: "Invalid URL", code: 0, userInfo: nil)))
             return
