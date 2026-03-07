@@ -86,9 +86,20 @@ struct DashboardView: View {
                 // Quick Actions
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 15) {
-                        QuickActionCard(title: "Log Water", icon: "drop.fill", color: .blue)
-                        QuickActionCard(title: "Log Meal", icon: "fork.knife", color: .green)
-                        QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple)
+                        Button(action: {}) {
+                            QuickActionCard(title: "Log Water", icon: "drop.fill", color: .blue)
+                        }
+                        .buttonStyle(MicroInteractionButtonStyle())
+
+                        Button(action: {}) {
+                            QuickActionCard(title: "Log Meal", icon: "fork.knife", color: .green)
+                        }
+                        .buttonStyle(MicroInteractionButtonStyle())
+
+                        Button(action: {}) {
+                            QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple)
+                        }
+                        .buttonStyle(MicroInteractionButtonStyle())
                     }
                     .padding(.horizontal)
                 }
@@ -98,6 +109,7 @@ struct DashboardView: View {
                     HStack {
                         Image(systemName: "sparkles")
                             .foregroundColor(.yellow)
+                            .symbolEffect(.pulse, options: .repeating)
                         Text("Cobby Insights")
                             .font(.headline)
                     }
@@ -144,5 +156,15 @@ struct QuickActionCard: View {
             RoundedRectangle(cornerRadius: 15)
                 .stroke(Color.white.opacity(0.2), lineWidth: 1)
         )
+    }
+}
+
+struct MicroInteractionButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
+            .opacity(configuration.isPressed ? 0.9 : 1.0)
+            .animation(.easeInOut(duration: 0.2), value: configuration.isPressed)
+            .sensoryFeedback(.impact(weight: .light), trigger: configuration.isPressed)
     }
 }
