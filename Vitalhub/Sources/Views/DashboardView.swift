@@ -86,9 +86,9 @@ struct DashboardView: View {
                 // Quick Actions
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 15) {
-                        QuickActionCard(title: "Log Water", icon: "drop.fill", color: .blue)
-                        QuickActionCard(title: "Log Meal", icon: "fork.knife", color: .green)
-                        QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple)
+                        QuickActionCard(title: "Log Water", icon: "drop.fill", color: .blue) {}
+                        QuickActionCard(title: "Log Meal", icon: "fork.knife", color: .green) {}
+                        QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple) {}
                     }
                     .padding(.horizontal)
                 }
@@ -98,6 +98,7 @@ struct DashboardView: View {
                     HStack {
                         Image(systemName: "sparkles")
                             .foregroundColor(.yellow)
+                            .symbolEffect(.pulse, options: .repeating)
                         Text("Cobby Insights")
                             .font(.headline)
                     }
@@ -119,30 +120,44 @@ struct DashboardView: View {
     }
 }
 
+struct MicroBounceButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
+            .opacity(configuration.isPressed ? 0.8 : 1.0)
+            .animation(.spring(response: 0.3, dampingFraction: 0.6), value: configuration.isPressed)
+    }
+}
+
 struct QuickActionCard: View {
     let title: String
     let icon: String
     let color: Color
+    let action: () -> Void
 
     var body: some View {
-        VStack {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundColor(color)
-                .padding(10)
-                .background(color.opacity(0.2))
-                .clipShape(Circle())
+        Button(action: action) {
+            VStack {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .foregroundColor(color)
+                    .padding(10)
+                    .background(color.opacity(0.2))
+                    .clipShape(Circle())
 
-            Text(title)
-                .font(.caption)
-                .fontWeight(.medium)
+                Text(title)
+                    .font(.caption)
+                    .fontWeight(.medium)
+                    .foregroundColor(.primary)
+            }
+            .padding()
+            .background(Color.white.opacity(0.1))
+            .cornerRadius(15)
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(Color.white.opacity(0.2), lineWidth: 1)
+            )
         }
-        .padding()
-        .background(Color.white.opacity(0.1))
-        .cornerRadius(15)
-        .overlay(
-            RoundedRectangle(cornerRadius: 15)
-                .stroke(Color.white.opacity(0.2), lineWidth: 1)
-        )
+        .buttonStyle(MicroBounceButtonStyle())
     }
 }
