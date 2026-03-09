@@ -98,6 +98,7 @@ struct DashboardView: View {
                     HStack {
                         Image(systemName: "sparkles")
                             .foregroundColor(.yellow)
+                            .symbolEffect(.variableColor.iterative, options: .repeating)
                         Text("Cobby Insights")
                             .font(.headline)
                     }
@@ -119,30 +120,45 @@ struct DashboardView: View {
     }
 }
 
+struct MicroScaleButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
+            .opacity(configuration.isPressed ? 0.8 : 1.0)
+            .animation(.easeInOut(duration: 0.2), value: configuration.isPressed)
+    }
+}
+
 struct QuickActionCard: View {
     let title: String
     let icon: String
     let color: Color
+    var action: () -> Void = {}
 
     var body: some View {
-        VStack {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundColor(color)
-                .padding(10)
-                .background(color.opacity(0.2))
-                .clipShape(Circle())
+        Button(action: action) {
+            VStack {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .foregroundColor(color)
+                    .padding(10)
+                    .background(color.opacity(0.2))
+                    .clipShape(Circle())
 
-            Text(title)
-                .font(.caption)
-                .fontWeight(.medium)
+                Text(title)
+                    .font(.caption)
+                    .fontWeight(.medium)
+                    .foregroundColor(.primary)
+            }
+            .padding()
+            .background(Color.white.opacity(0.1))
+            .cornerRadius(15)
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(Color.white.opacity(0.2), lineWidth: 1)
+            )
         }
-        .padding()
-        .background(Color.white.opacity(0.1))
-        .cornerRadius(15)
-        .overlay(
-            RoundedRectangle(cornerRadius: 15)
-                .stroke(Color.white.opacity(0.2), lineWidth: 1)
-        )
+        .buttonStyle(MicroScaleButtonStyle())
+        .accessibilityLabel(title)
     }
 }
