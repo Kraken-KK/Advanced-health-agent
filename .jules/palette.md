@@ -1,0 +1,5 @@
+## 2024-05-24 - Micro-Interactions and Native Animations
+
+**Learning:** When adding interactability to static custom UI components (like cards or buttons), default SwiftUI Button behavior can strip custom styling or apply an unwanted tint to text/icons. Furthermore, relying entirely on visual states without animation creates a rigid, unresponsive feeling in a modern UI. Additionally, static SF Symbols represent a missed opportunity for delight given Apple's powerful native `.symbolEffect` APIs.
+
+**Action:** Wrap custom components in `Button` with explicitly designated actions. Always provide a custom `ButtonStyle` (e.g., `MicroScaleButtonStyle`) that applies `.scaleEffect` and `.opacity` interpolations based on the `isPressed` state to mimic physical, fluid buttons. Ensure text elements explicitly declare `.foregroundColor(.primary)` to avoid inheriting blue button tints. Leverage `.symbolEffect(.variableColor.iterative, options: .repeating)` on appropriate decorative SF Symbols to add low-effort, high-polish shimmering effects natively without heavy custom animation logic.
