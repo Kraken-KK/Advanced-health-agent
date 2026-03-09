@@ -1,0 +1,3 @@
+## 2024-05-24 - VoiceOver Focus Issues with Visually Hidden Elements
+**Learning:** In SwiftUI, visually hiding an element using `.offset` (e.g., moving it off-screen like `chatOffset` or `isExpanded ? 100 : 0`) does not remove it from the accessibility tree. VoiceOver will still focus on and attempt to interact with the invisible element, causing confusion.
+**Action:** When hiding elements visually by moving them out of view via `.offset` or similar coordinate transformations, always pair it with an `.accessibilityHidden(condition)` modifier bound to the same state to ensure VoiceOver ignores the element when it's logically off-screen.

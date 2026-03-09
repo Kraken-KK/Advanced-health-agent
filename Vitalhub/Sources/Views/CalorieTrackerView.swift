@@ -43,6 +43,8 @@ struct CalorieTrackerView: View {
                             .cornerRadius(10)
                             .foregroundColor(.white)
                     }
+                    .opacity((Double(calories) != nil && !mealName.isEmpty) ? 1.0 : 0.6)
+                    .disabled(!(Double(calories) != nil && !mealName.isEmpty))
                 }
                 .padding()
                 .glassEffect()
