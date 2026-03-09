@@ -1,0 +1,4 @@
+## 2026-03-09 - Hardcoded API Keys in Service Classes
+**Vulnerability:** Found hardcoded placeholder API keys ("YOUR_GEMINI_API_KEY" and "YOUR_ELEVENLABS_API_KEY") directly in `AIService` and `VoiceService`. If replaced with actual keys and committed, this would lead to immediate secret exposure.
+**Learning:** Third-party integrations in this codebase lacked a centralized secure configuration pattern, leading developers to embed secrets directly into the service singletons.
+**Prevention:** Implement a `Configuration.swift` helper to dynamically extract sensitive keys from `Bundle.main.infoDictionary` at runtime using generic casting constrained to `LosslessStringConvertible`. Ensure all service methods validate the presence of these keys and fail securely (e.g., throwing or printing an error instead of crashing) if they are missing.
