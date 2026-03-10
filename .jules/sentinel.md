@@ -1,0 +1,4 @@
+## 2026-03-10 - Extract hardcoded API keys securely
+**Vulnerability:** Found hardcoded API keys ("YOUR_GEMINI_API_KEY", "YOUR_ELEVENLABS_API_KEY") in `AIService.swift` and `VoiceService.swift`. Storing credentials in plain text in source code exposes them to anyone with access to the codebase or binary.
+**Learning:** API keys must be retrieved securely and dynamically. A centralized configuration object should be used, fetching from `Bundle.main.infoDictionary` so the values are kept out of source files. Furthermore, if the key is missing from the environment, the app must gracefully degrade rather than sending invalid requests.
+**Prevention:** Always use a central `Configuration` helper to pull sensitive keys from Info.plist. Combine this with early guard returns (`guard !apiKey.isEmpty else { ... }`) to ensure the application fails securely when credentials are not present.
