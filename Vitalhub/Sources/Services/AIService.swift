@@ -25,7 +25,7 @@ class AIService: ObservableObject {
     static let shared = AIService()
 
     // Replace with your actual API key handling mechanism (e.g., from a plist or environment variable)
-    private let apiKey = "YOUR_GEMINI_API_KEY"
+    private var apiKey: String { Configuration.geminiAPIKey }
     private let modelName = "gemini-2.5-flash"
     private let baseURL = "https://generativelanguage.googleapis.com/v1beta/models"
 
@@ -34,6 +34,11 @@ class AIService: ObservableObject {
     private init() {}
 
     func generateResponse(prompt: String, context: String, completion: @escaping (Result<String, Error>) -> Void) {
+        guard !apiKey.isEmpty else {
+            completion(.failure(NSError(domain: "Missing API Key", code: 0, userInfo: nil)))
+            return
+        }
+
         guard let url = URL(string: "\(baseURL)/\(modelName):generateContent?key=\(apiKey)") else {
             completion(.failure(NSError(domain: "Invalid URL", code: 0, userInfo: nil)))
             return
