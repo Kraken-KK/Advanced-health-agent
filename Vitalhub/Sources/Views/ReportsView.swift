@@ -3,6 +3,7 @@ import SwiftUI
 struct ReportsView: View {
     @State private var report: String = "Generating your personalized health report..."
     @State private var isLoading = true
+    @State private var hasGeneratedReport = false // Added flag to prevent redundant API calls
 
     var body: some View {
         ScrollView {
@@ -30,7 +31,10 @@ struct ReportsView: View {
             .padding()
         }
         .onAppear {
-            generateReport()
+            if !hasGeneratedReport {
+                generateReport()
+                hasGeneratedReport = true
+            }
         }
     }
 
