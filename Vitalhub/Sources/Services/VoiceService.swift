@@ -6,7 +6,8 @@ class VoiceService: NSObject, ObservableObject, SFSpeechRecognizerDelegate {
     static let shared = VoiceService()
 
     // ElevenLabs Configuration
-    private let apiKey = "YOUR_ELEVENLABS_API_KEY"
+    // Security enhancement: dynamically retrieve from configuration instead of hardcoding
+    private var apiKey: String? { Configuration.elevenLabsAPIKey }
     private let voiceID = "21m00Tcm4TlvDq8ikWAM"
     private let baseURL = "https://api.elevenlabs.io/v1/text-to-speech"
 
@@ -31,6 +32,12 @@ class VoiceService: NSObject, ObservableObject, SFSpeechRecognizerDelegate {
     // MARK: - Text to Speech (ElevenLabs)
 
     func speak(text: String) {
+        // Secure early return if key is missing without leaking info
+        guard let apiKey = apiKey, !apiKey.isEmpty else {
+            print("TTS Error: API Configuration Missing")
+            return
+        }
+
         // Stop listening if we are about to speak
         if isListening {
             stopListening()
