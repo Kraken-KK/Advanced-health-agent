@@ -1,0 +1,3 @@
+## 2024-05-24 - Redundant `.onAppear` API calls in TabView
+**Learning:** SwiftUI's `TabView` triggers `.onAppear` on a view *every single time* the user switches to that tab, not just the first time the view is initialized. Placing expensive operations like AI service calls or API requests directly inside `.onAppear` without a guard leads to redundant network calls, unnecessary CPU usage, and UI stuttering (ProgressView re-appearing).
+**Action:** Always wrap expensive initialization operations inside `.onAppear` with a state check (e.g., `@State private var hasLoaded = false`), or use `.task` in modern SwiftUI if appropriate, to ensure the operation only occurs once per view lifecycle unless explicitly requested by the user.
