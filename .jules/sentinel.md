@@ -1,0 +1,4 @@
+## 2024-03-12 - Hardcoded API Keys in Source Code
+**Vulnerability:** Found `GEMINI_API_KEY` and `ELEVENLABS_API_KEY` hardcoded as strings directly within `AIService.swift` and `VoiceService.swift`. These are critical secrets that could be easily exposed if the repository is made public or decompiled from an app binary.
+**Learning:** In initial prototyping, it's common to hardcode keys, but this pattern persists if not actively audited. The codebase lacked a centralized configuration mechanism, leading to secrets being scattered and directly embedded in service classes.
+**Prevention:** Implement a central `Configuration` helper (e.g., retrieving from `Bundle.main.infoDictionary`) early in the project lifecycle. Always fail securely (e.g., via early returns or controlled errors) if keys are missing from the environment, rather than crashing or proceeding with invalid requests.
