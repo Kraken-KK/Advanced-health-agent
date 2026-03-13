@@ -7,6 +7,8 @@ struct AuthenticationView: View {
 
     @Binding var isAuthenticated: Bool
 
+    var isValid: Bool { !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !password.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
     var body: some View {
         ZStack {
             // Background gradient
@@ -55,6 +57,8 @@ struct AuthenticationView: View {
                                 .stroke(Color.white.opacity(0.5), lineWidth: 1)
                         )
                 }
+                .disabled(!isValid)
+                .opacity(isValid ? 1.0 : 0.6)
                 .padding(.horizontal)
 
                 Button(action: {

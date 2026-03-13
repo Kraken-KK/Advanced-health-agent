@@ -1,0 +1,3 @@
+## 2024-05-28 - Custom Buttons & Hidden Elements
+**Learning:** In SwiftUI, when custom buttons (like those with glassmorphism backgrounds) are visually presented, simply applying `.disabled()` can result in silent failures if visual feedback isn't provided. Additionally, hiding elements using `.offset` does not remove them from the accessibility tree, causing VoiceOver to read off-screen elements.
+**Action:** Always pair custom disabled states with `.opacity()` or visual changes. Always pair visual hiding (like `.offset`) with `.accessibilityHidden()` to ensure screen readers match the visual state.
