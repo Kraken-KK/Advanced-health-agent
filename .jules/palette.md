@@ -1,0 +1,5 @@
+## 2024-05-24 - Enhance AI Icons and Interactive UI Components with Micro-animations
+
+**Learning:** Static UI elements, particularly AI features and actionable cards, feel less engaging. SwiftUI provides powerful micro-animations (like `.symbolEffect` for shimmers on icons) and custom `ButtonStyle` modifiers (for scale and opacity changes on tap) that greatly improve the "Apple native liquid glass" feel without cluttering the view logic. Furthermore, when converting static text inside a newly introduced `Button`, explicitly setting `.foregroundColor(.primary)` prevents the text from automatically taking on the system default tint (e.g., blue).
+
+**Action:** Consistently apply native continuous micro-animations (e.g., `.symbolEffect(.variableColor.iterative, options: .repeating)`) to AI-related or "magic" icons. Abstract interaction feedback (scaling and opacity) into reusable `ButtonStyle` structs rather than placing `.scaleEffect` logic directly in the views. Always enforce explicit text colors when moving static text into buttons to preserve the intended design system.
