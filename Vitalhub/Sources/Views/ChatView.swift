@@ -61,6 +61,7 @@ struct ChatView: View {
                             .font(.title2)
                             .foregroundColor(.blue)
                     }
+                    .accessibilityLabel("Start voice mode")
 
                     TextField("Ask Cobby anything...", text: $viewModel.userInput)
                         .padding(10)
@@ -75,6 +76,7 @@ struct ChatView: View {
                             .font(.title)
                             .foregroundColor(viewModel.userInput.isEmpty ? .gray : .blue)
                     }
+                    .accessibilityLabel("Send message")
                     .disabled(viewModel.userInput.isEmpty)
                 }
                 .padding()
