@@ -1,0 +1,4 @@
+## 2024-05-24 - Avoid Hardcoding Secrets in Open Source Repos
+**Vulnerability:** API Keys (`YOUR_GEMINI_API_KEY` and `YOUR_ELEVENLABS_API_KEY`) were hardcoded in `AIService.swift` and `VoiceService.swift`.
+**Learning:** Hardcoding secrets is a critical security vulnerability, as they can easily leak into version control systems. It is also error-prone if the key format changes or expires. Using an `Info.plist` paired with a generic access point (`Configuration.swift`) creates a safer implementation.
+**Prevention:** Store secrets in environment variables or configuration files (e.g., `.env`, `Info.plist`) ignored by version control, and securely retrieve them dynamically. When keys are missing, implement proper validation and fallback logic to gracefully downgrade instead of crashing or exposing sensitive errors.
