@@ -109,6 +109,7 @@ struct ChatBubble: View {
             } else {
                 HStack(alignment: .top) {
                     Image(systemName: "brain.head.profile")
+                        .symbolEffect(.variableColor.iterative, options: .repeating)
                         .foregroundColor(.purple)
                         .padding(8)
                         .background(Color.white.opacity(0.2))
