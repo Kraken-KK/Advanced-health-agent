@@ -1,0 +1,3 @@
+## 2024-05-28 - Enhancing Authentication Forms and AI Component Visibility
+**Learning:** Found that the Authentication form previously allowed submission clicks without providing immediate visual feedback for validation, and AI insight headers could blend into standard text without extra visual distinction.
+**Action:** Implemented a pattern where form submission buttons use a combination of `.disabled` and `.opacity` tied to a computed validation property to prevent silent failures and indicate readiness. Also utilized native SwiftUI `.symbolEffect(.variableColor.iterative, options: .repeating)` on decorative SF Symbols adjacent to AI features to provide subtle, continuous visual emphasis without cluttering the UI.
