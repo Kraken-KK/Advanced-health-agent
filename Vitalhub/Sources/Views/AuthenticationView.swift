@@ -5,6 +5,11 @@ struct AuthenticationView: View {
     @State private var password = ""
     @State private var isLogin = true
 
+    var isValid: Bool {
+        !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        !password.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     @Binding var isAuthenticated: Bool
 
     var body: some View {
@@ -54,7 +59,9 @@ struct AuthenticationView: View {
                             RoundedRectangle(cornerRadius: Theme.cornerRadius)
                                 .stroke(Color.white.opacity(0.5), lineWidth: 1)
                         )
+                        .opacity(isValid ? 1.0 : 0.6)
                 }
+                .disabled(!isValid)
                 .padding(.horizontal)
 
                 Button(action: {
