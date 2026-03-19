@@ -1,0 +1,4 @@
+## 2026-03-19 - Removed hardcoded API keys
+**Vulnerability:** Hardcoded API keys (`YOUR_GEMINI_API_KEY` and `YOUR_ELEVENLABS_API_KEY`) were found directly in the source code files `AIService.swift` and `VoiceService.swift`. This exposes sensitive credentials to anyone with access to the source code.
+**Learning:** It is crucial to never hardcode secrets in source code. We should always use secure centralized configuration retrieval, such as reading from `Bundle.main.infoDictionary` for API keys, to prevent accidental leakage in version control and binaries.
+**Prevention:** Added a centralized `Configuration` helper to securely read API keys from the `Info.plist` file, ensuring dynamic retrieval. Also implemented fail-secure error handling when keys are missing.
