@@ -38,11 +38,21 @@ struct FloatingChatButton: View {
                                     .shadow(color: Color.blue.opacity(0.4), radius: 10, x: 0, y: 5)
                             )
                     }
+                    .buttonStyle(ScaleButtonStyle())
                     .padding(.trailing, 20)
                     .padding(.bottom, 20)
                     .offset(x: isExpanded ? 100 : 0) // Hide when chat is open
                 }
             }
         }
+    }
+}
+
+struct ScaleButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.95 : 1)
+            .opacity(configuration.isPressed ? 0.9 : 1)
+            .animation(.easeInOut(duration: 0.2), value: configuration.isPressed)
     }
 }
