@@ -1,0 +1,3 @@
+## 2024-05-24 - AI Insights Animation and Accessibility
+**Learning:** For AI-related UI elements like sparkles, continuous native micro-animations (`.symbolEffect(.variableColor.iterative, options: .repeating)`) provide excellent subtle feedback. When hiding views using `.offset`, they remain accessible to VoiceOver.
+**Action:** Pair visually hidden elements (e.g., via `.offset`) with `.accessibilityHidden()` bound to the same state to prevent VoiceOver from focusing on off-screen elements. Use native `.symbolEffect` for modern, lightweight micro-animations on SF Symbols.
