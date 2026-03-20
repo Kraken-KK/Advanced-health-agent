@@ -22,6 +22,7 @@ struct VoiceModeView: View {
                             .font(.largeTitle)
                             .foregroundColor(.white.opacity(0.6))
                     }
+                    .accessibilityLabel("Close voice mode")
                     .padding()
                 }
 
@@ -66,6 +67,7 @@ struct VoiceModeView: View {
                             .padding()
                             .background(Circle().fill(Color.white.opacity(0.2)))
                     }
+                    .accessibilityLabel("Mute microphone")
 
                     Button(action: {
                         // End call action
@@ -79,6 +81,7 @@ struct VoiceModeView: View {
                             .padding(25)
                             .background(Circle().fill(Color.red.opacity(0.8)))
                     }
+                    .accessibilityLabel("End call")
 
                     Button(action: {
                         // Speaker action
@@ -89,6 +92,7 @@ struct VoiceModeView: View {
                             .padding()
                             .background(Circle().fill(Color.white.opacity(0.2)))
                     }
+                    .accessibilityLabel("Toggle speaker")
                 }
                 .padding(.bottom, 60)
             }
