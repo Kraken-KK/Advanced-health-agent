@@ -60,6 +60,7 @@ struct DashboardView: View {
                     HStack {
                         Image(systemName: "heart.fill")
                             .foregroundColor(.red)
+                            .symbolEffect(.pulse, options: .repeating)
                         Text("Heart Rate")
                             .font(.headline)
                         Spacer()
@@ -98,6 +99,7 @@ struct DashboardView: View {
                     HStack {
                         Image(systemName: "sparkles")
                             .foregroundColor(.yellow)
+                            .symbolEffect(.variableColor.iterative, options: .repeating)
                         Text("Cobby Insights")
                             .font(.headline)
                     }
