@@ -98,6 +98,8 @@ struct DashboardView: View {
                     HStack {
                         Image(systemName: "sparkles")
                             .foregroundColor(.yellow)
+                            .symbolEffect(.variableColor.iterative, options: .repeating)
+                            .accessibilityHidden(true)
                         Text("Cobby Insights")
                             .font(.headline)
                     }
