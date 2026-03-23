@@ -31,6 +31,10 @@ class AIService: ObservableObject {
 
     @Published var isProcessing: Bool = false
 
+    // Cache expensive-to-initialize JSON coders for performance
+    private static let encoder = JSONEncoder()
+    private static let decoder = JSONDecoder()
+
     private init() {}
 
     func generateResponse(prompt: String, context: String, completion: @escaping (Result<String, Error>) -> Void) {
@@ -59,7 +63,7 @@ class AIService: ObservableObject {
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
 
         do {
-            request.httpBody = try JSONEncoder().encode(requestBody)
+            request.httpBody = try Self.encoder.encode(requestBody)
         } catch {
             completion(.failure(error))
             return
@@ -85,7 +89,7 @@ class AIService: ObservableObject {
             }
 
             do {
-                let geminiResponse = try JSONDecoder().decode(GeminiResponse.self, from: data)
+                let geminiResponse = try Self.decoder.decode(GeminiResponse.self, from: data)
                 if let text = geminiResponse.candidates.first?.content.parts.first?.text {
                     completion(.success(text))
                 } else {
