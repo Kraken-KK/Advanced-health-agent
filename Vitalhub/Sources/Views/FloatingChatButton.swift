@@ -41,6 +41,7 @@ struct FloatingChatButton: View {
                     .padding(.trailing, 20)
                     .padding(.bottom, 20)
                     .offset(x: isExpanded ? 100 : 0) // Hide when chat is open
+                    .accessibilityHidden(isExpanded)
                 }
             }
         }
