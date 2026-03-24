@@ -23,6 +23,7 @@ struct FloatingChatButton: View {
                         HapticsManager.shared.impact(style: .heavy)
                     }) {
                         Image(systemName: "bubble.left.and.bubble.right.fill")
+                            .accessibilityLabel(isExpanded ? "Close Chat" : "Open Chat")
                             .font(.system(size: 24))
                             .foregroundColor(.white)
                             .padding(20)

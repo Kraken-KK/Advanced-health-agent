@@ -1,0 +1,3 @@
+## 2026-03-24 - Dynamic Accessibility Labels and Hidden State Compatibility
+**Learning:** When using dynamic `.accessibilityLabel` strings (like "Open Chat" vs. "Close Chat") bound to a boolean state, do not simultaneously apply `.accessibilityHidden()` bound to that same state if the user needs to interact with the element to toggle the state back. Hiding the element makes it unreachable for screen reader users precisely when they need to use the newly updated dynamic label's function.
+**Action:** Always test the user flow for toggles with VoiceOver in mind; ensure that elements functioning as dismiss or toggle controls remain accessible to screen readers even when visually moved off-screen (like with `.offset`), unless a separate dedicated dismiss button is provided.
