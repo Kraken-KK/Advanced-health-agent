@@ -24,6 +24,10 @@ struct GeminiCandidate: Codable {
 class AIService: ObservableObject {
     static let shared = AIService()
 
+    // Cache expensive-to-initialize objects for thread-safe, lazy initialization
+    private static let encoder = JSONEncoder()
+    private static let decoder = JSONDecoder()
+
     // Replace with your actual API key handling mechanism (e.g., from a plist or environment variable)
     private let apiKey = "YOUR_GEMINI_API_KEY"
     private let modelName = "gemini-2.5-flash"
@@ -59,7 +63,7 @@ class AIService: ObservableObject {
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
 
         do {
-            request.httpBody = try JSONEncoder().encode(requestBody)
+            request.httpBody = try AIService.encoder.encode(requestBody)
         } catch {
             completion(.failure(error))
             return
@@ -85,7 +89,7 @@ class AIService: ObservableObject {
             }
 
             do {
-                let geminiResponse = try JSONDecoder().decode(GeminiResponse.self, from: data)
+                let geminiResponse = try AIService.decoder.decode(GeminiResponse.self, from: data)
                 if let text = geminiResponse.candidates.first?.content.parts.first?.text {
                     completion(.success(text))
                 } else {
