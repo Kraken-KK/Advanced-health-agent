@@ -26,6 +26,7 @@ struct FloatingChatButton: View {
                             .font(.system(size: 24))
                             .foregroundColor(.white)
                             .padding(20)
+                            .accessibilityLabel(isExpanded ? "Close chat" : "Open chat")
                             .background(
                                 Circle()
                                     .fill(
