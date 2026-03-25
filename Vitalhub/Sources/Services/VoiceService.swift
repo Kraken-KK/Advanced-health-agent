@@ -120,7 +120,8 @@ class VoiceService: NSObject, ObservableObject, SFSpeechRecognizerDelegate {
 
         let inputNode = audioEngine.inputNode
         guard let recognitionRequest = recognitionRequest else {
-            fatalError("Unable to create an SFSpeechAudioBufferRecognitionRequest object")
+            // Security concern: Prevent Denial of Service (DoS) by throwing an error instead of crashing the app
+            throw NSError(domain: "VoiceServiceErrorDomain", code: 1, userInfo: [NSLocalizedDescriptionKey: "Unable to create an SFSpeechAudioBufferRecognitionRequest object"])
         }
 
         recognitionRequest.shouldReportPartialResults = true
