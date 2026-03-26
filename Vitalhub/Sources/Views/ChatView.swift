@@ -67,6 +67,12 @@ struct ChatView: View {
                         .background(Color.white.opacity(0.1))
                         .cornerRadius(20)
                         .foregroundColor(.primary)
+                        .submitLabel(.send)
+                        .onSubmit {
+                            if !viewModel.userInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                                viewModel.sendMessage()
+                            }
+                        }
 
                     Button(action: {
                         viewModel.sendMessage()
