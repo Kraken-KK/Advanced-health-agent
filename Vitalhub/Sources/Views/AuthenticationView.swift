@@ -7,6 +7,12 @@ struct AuthenticationView: View {
 
     @Binding var isAuthenticated: Bool
 
+    enum Field {
+        case email
+        case password
+    }
+    @FocusState private var focusedField: Field?
+
     var body: some View {
         ZStack {
             // Background gradient
@@ -30,12 +36,24 @@ struct AuthenticationView: View {
                         .cornerRadius(10)
                         .textContentType(.emailAddress)
                         .autocapitalization(.none)
+                        .focused($focusedField, equals: .email)
+                        .submitLabel(.next)
+                        .onSubmit {
+                            focusedField = .password
+                        }
 
                     SecureField("Password", text: $password)
                         .padding()
                         .background(Color.white.opacity(0.2))
                         .cornerRadius(10)
                         .textContentType(.password)
+                        .focused($focusedField, equals: .password)
+                        .submitLabel(.done)
+                        .onSubmit {
+                            // Simulate authentication
+                            HapticsManager.shared.impact(style: .medium)
+                            isAuthenticated = true
+                        }
                 }
                 .padding(.horizontal)
 
