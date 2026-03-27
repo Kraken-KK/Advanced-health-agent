@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ReportsView: View {
+    @State private var hasLoaded = false
     @State private var report: String = "Generating your personalized health report..."
     @State private var isLoading = true
 
@@ -30,7 +31,10 @@ struct ReportsView: View {
             .padding()
         }
         .onAppear {
-            generateReport()
+            if !hasLoaded {
+                generateReport()
+                hasLoaded = true
+            }
         }
     }
 
