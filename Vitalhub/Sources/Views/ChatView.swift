@@ -67,13 +67,19 @@ struct ChatView: View {
                         .background(Color.white.opacity(0.1))
                         .cornerRadius(20)
                         .foregroundColor(.primary)
+                        .submitLabel(.send)
+                        .onSubmit {
+                            viewModel.sendMessage()
+                        }
 
                     Button(action: {
                         viewModel.sendMessage()
                     }) {
                         Image(systemName: "arrow.up.circle.fill")
                             .font(.title)
-                            .foregroundColor(viewModel.userInput.isEmpty ? .gray : .blue)
+                            .foregroundStyle(viewModel.userInput.isEmpty ? .gray : .blue)
+                            .scaleEffect(viewModel.userInput.isEmpty ? 1.0 : 1.15)
+                            .animation(.spring(response: 0.3, dampingFraction: 0.6), value: viewModel.userInput.isEmpty)
                     }
                     .disabled(viewModel.userInput.isEmpty)
                 }
