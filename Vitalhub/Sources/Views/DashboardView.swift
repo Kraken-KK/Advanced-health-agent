@@ -3,6 +3,13 @@ import SwiftUI
 struct DashboardView: View {
     @ObservedObject var healthKitManager = HealthKitManager.shared
 
+    // Performance optimization: Pre-allocate gradient to avoid redundant instantiation in ForEach
+    private let heartRateGradient = LinearGradient(
+        gradient: Gradient(colors: [Color.red.opacity(0.3), Color.red]),
+        startPoint: .bottom,
+        endPoint: .top
+    )
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -72,7 +79,7 @@ struct DashboardView: View {
                     HStack(spacing: 4) {
                         ForEach(0..<20) { _ in
                             RoundedRectangle(cornerRadius: 2)
-                                .fill(LinearGradient(gradient: Gradient(colors: [Color.red.opacity(0.3), Color.red]), startPoint: .bottom, endPoint: .top))
+                                .fill(heartRateGradient)
                                 .frame(height: CGFloat.random(in: 20...60))
                         }
                     }
