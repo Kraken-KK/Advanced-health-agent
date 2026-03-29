@@ -27,3 +27,12 @@ struct Theme {
     static let cornerRadius: CGFloat = 20
     static let padding: CGFloat = 16
 }
+
+struct SpringScaleButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
+            .opacity(configuration.isPressed ? 0.9 : 1.0)
+            .animation(.spring(response: 0.3, dampingFraction: 0.6), value: configuration.isPressed)
+    }
+}
