@@ -74,6 +74,8 @@ struct ChatView: View {
                         Image(systemName: "arrow.up.circle.fill")
                             .font(.title)
                             .foregroundColor(viewModel.userInput.isEmpty ? .gray : .blue)
+                            .scaleEffect(viewModel.userInput.isEmpty ? 0.8 : 1.0)
+                            .animation(.spring(response: 0.3, dampingFraction: 0.6), value: viewModel.userInput.isEmpty)
                     }
                     .disabled(viewModel.userInput.isEmpty)
                 }

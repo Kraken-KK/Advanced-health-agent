@@ -124,25 +124,33 @@ struct QuickActionCard: View {
     let icon: String
     let color: Color
 
-    var body: some View {
-        VStack {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundColor(color)
-                .padding(10)
-                .background(color.opacity(0.2))
-                .clipShape(Circle())
+    @State private var tapCount: Int = 0
 
-            Text(title)
-                .font(.caption)
-                .fontWeight(.medium)
+    var body: some View {
+        Button(action: {
+            tapCount += 1
+        }) {
+            VStack {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .foregroundColor(color)
+                    .padding(10)
+                    .background(color.opacity(0.2))
+                    .clipShape(Circle())
+
+                Text(title)
+                    .font(.caption)
+                    .fontWeight(.medium)
+            }
+            .padding()
+            .background(Color.white.opacity(0.1))
+            .cornerRadius(15)
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(Color.white.opacity(0.2), lineWidth: 1)
+            )
         }
-        .padding()
-        .background(Color.white.opacity(0.1))
-        .cornerRadius(15)
-        .overlay(
-            RoundedRectangle(cornerRadius: 15)
-                .stroke(Color.white.opacity(0.2), lineWidth: 1)
-        )
+        .buttonStyle(SpringScaleButtonStyle())
+        .sensoryFeedback(.impact(weight: .light, intensity: 1.0), trigger: tapCount)
     }
 }
