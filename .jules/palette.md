@@ -1,0 +1,3 @@
+## 2026-03-30 - Dynamic Accessibility Labels and Form Focus Navigation
+**Learning:** In SwiftUI, icon-only buttons that toggle state require dynamic accessibility labels (e.g., using a ternary operator) so VoiceOver users receive accurate context. Furthermore, enhancing form keyboard navigation with `@FocusState`, `.submitLabel`, and `.onSubmit` significantly improves accessibility by allowing users to transition focus or submit forms directly from the keyboard without breaking the interaction flow.
+**Action:** Always verify if an icon-only button functions as a state toggle, and if so, apply dynamic accessibility labels instead of static ones. Combine `@FocusState` with `.submitLabel` and `.onSubmit` closures to seamlessly guide users through multi-step form inputs.
