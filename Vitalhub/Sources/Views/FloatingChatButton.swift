@@ -24,6 +24,8 @@ struct FloatingChatButton: View {
                     }) {
                         Image(systemName: "bubble.left.and.bubble.right.fill")
                             .font(.system(size: 24))
+                            .accessibilityLabel(isExpanded ? "Close" : "Open")
+                            .accessibilityHint("Toggles the AI chat view")
                             .foregroundColor(.white)
                             .padding(20)
                             .background(
