@@ -5,6 +5,9 @@ struct AuthenticationView: View {
     @State private var password = ""
     @State private var isLogin = true
 
+    enum Field: Hashable { case email, password }
+    @FocusState private var focusedField: Field?
+
     @Binding var isAuthenticated: Bool
 
     var body: some View {
@@ -30,18 +33,25 @@ struct AuthenticationView: View {
                         .cornerRadius(10)
                         .textContentType(.emailAddress)
                         .autocapitalization(.none)
+                        .focused($focusedField, equals: .email)
+                        .submitLabel(.next)
+                        .onSubmit { focusedField = .password }
 
                     SecureField("Password", text: $password)
                         .padding()
                         .background(Color.white.opacity(0.2))
                         .cornerRadius(10)
                         .textContentType(.password)
+                        .focused($focusedField, equals: .password)
+                        .submitLabel(.done)
+                        .onSubmit {
+                            isAuthenticated = true
+                        }
                 }
                 .padding(.horizontal)
 
                 Button(action: {
                     // Simulate authentication
-                    HapticsManager.shared.impact(style: .medium)
                     isAuthenticated = true
                 }) {
                     Text(isLogin ? "Login" : "Sign Up")
@@ -69,5 +79,6 @@ struct AuthenticationView: View {
             .glassEffect()
             .padding()
         }
+        .sensoryFeedback(.impact, trigger: isAuthenticated)
     }
 }
