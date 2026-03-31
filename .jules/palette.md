@@ -1,0 +1,3 @@
+## 2026-03-31 - Dynamic Accessibility Labels and Keyboard Navigation
+**Learning:** Icon-only floating buttons (like a chat toggle) often become visually hidden with offsets when open, but remain interactively reachable. Static accessibility labels can become misleading. Similarly, seamless keyboard navigation between form fields is essential but frequently omitted in standard SwiftUI implementations.
+**Action:** When an icon-only button toggles UI state, use a dynamic accessibility label with a ternary operator (e.g., `.accessibilityLabel(isExpanded ? "Close" : "Open")`) so VoiceOver users get accurate context. For forms, combine `@FocusState` (via an enum), `.submitLabel(.next)`, and `.onSubmit` closures to transition focus gracefully between inputs.
