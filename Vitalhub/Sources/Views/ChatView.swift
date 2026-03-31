@@ -67,6 +67,10 @@ struct ChatView: View {
                         .background(Color.white.opacity(0.1))
                         .cornerRadius(20)
                         .foregroundColor(.primary)
+                        .submitLabel(.send)
+                        .onSubmit {
+                            viewModel.sendMessage()
+                        }
 
                     Button(action: {
                         viewModel.sendMessage()
