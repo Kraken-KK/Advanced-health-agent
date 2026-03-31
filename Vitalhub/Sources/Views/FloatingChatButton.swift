@@ -20,7 +20,6 @@ struct FloatingChatButton: View {
                         withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
                             isExpanded.toggle()
                         }
-                        HapticsManager.shared.impact(style: .heavy)
                     }) {
                         Image(systemName: "bubble.left.and.bubble.right.fill")
                             .font(.system(size: 24))
@@ -41,6 +40,7 @@ struct FloatingChatButton: View {
                     .padding(.trailing, 20)
                     .padding(.bottom, 20)
                     .offset(x: isExpanded ? 100 : 0) // Hide when chat is open
+                    .sensoryFeedback(.impact(weight: .heavy), trigger: isExpanded)
                 }
             }
         }
