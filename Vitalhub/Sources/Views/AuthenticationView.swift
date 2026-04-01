@@ -1,9 +1,15 @@
 import SwiftUI
 
 struct AuthenticationView: View {
+    enum Field {
+        case email
+        case password
+    }
+
     @State private var email = ""
     @State private var password = ""
     @State private var isLogin = true
+    @FocusState private var focusedField: Field?
 
     @Binding var isAuthenticated: Bool
 
@@ -30,12 +36,23 @@ struct AuthenticationView: View {
                         .cornerRadius(10)
                         .textContentType(.emailAddress)
                         .autocapitalization(.none)
+                        .focused($focusedField, equals: .email)
+                        .submitLabel(.next)
+                        .onSubmit {
+                            focusedField = .password
+                        }
 
                     SecureField("Password", text: $password)
                         .padding()
                         .background(Color.white.opacity(0.2))
                         .cornerRadius(10)
                         .textContentType(.password)
+                        .focused($focusedField, equals: .password)
+                        .submitLabel(isLogin ? .done : .join)
+                        .onSubmit {
+                            HapticsManager.shared.impact(style: .medium)
+                            isAuthenticated = true
+                        }
                 }
                 .padding(.horizontal)
 
@@ -55,6 +72,7 @@ struct AuthenticationView: View {
                                 .stroke(Color.white.opacity(0.5), lineWidth: 1)
                         )
                 }
+                .buttonStyle(ScaleButtonStyle())
                 .padding(.horizontal)
 
                 Button(action: {
@@ -69,5 +87,13 @@ struct AuthenticationView: View {
             .glassEffect()
             .padding()
         }
+    }
+}
+
+struct ScaleButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
+            .animation(.spring(response: 0.3, dampingFraction: 0.6), value: configuration.isPressed)
     }
 }
