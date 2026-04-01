@@ -1,0 +1,3 @@
+## 2026-04-01 - Authentication View Micro-UX Updates
+**Learning:** Using `@FocusState` combined with `.submitLabel` and `.onSubmit` closures dramatically improves form navigation without complex logic. Additionally, custom `ButtonStyle` leveraging `.scaleEffect` and spring animation provides strong, immediate tactile feedback for primary actions, enhancing the app's responsiveness and native feel.
+**Action:** Prioritize adopting `@FocusState` for all forms containing two or more text fields to enable smooth keyboard navigation, and utilize scale-based button styles for prominent call-to-action components.
