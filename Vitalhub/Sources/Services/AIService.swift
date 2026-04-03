@@ -34,7 +34,7 @@ class AIService: ObservableObject {
     private init() {}
 
     func generateResponse(prompt: String, context: String, completion: @escaping (Result<String, Error>) -> Void) {
-        guard let url = URL(string: "\(baseURL)/\(modelName):generateContent?key=\(apiKey)") else {
+        guard let url = URL(string: "\(baseURL)/\(modelName):generateContent") else {
             completion(.failure(NSError(domain: "Invalid URL", code: 0, userInfo: nil)))
             return
         }
@@ -57,6 +57,8 @@ class AIService: ObservableObject {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
+        // SECURITY: Pass API key via header to avoid leaking in URL logs
+        request.addValue(apiKey, forHTTPHeaderField: "x-goog-api-key")
 
         do {
             request.httpBody = try JSONEncoder().encode(requestBody)
