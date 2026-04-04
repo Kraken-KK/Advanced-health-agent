@@ -1,0 +1,3 @@
+## 2026-04-04 - Prevent layout thrashing from inline random data with active ObservedObject
+**Learning:** In SwiftUI, placing inline non-deterministic functions (like `CGFloat.random`) inside the `body` of a view that observes a highly active `@ObservedObject` (like `HealthKitManager`) causes severe layout thrashing and unnecessary re-renders every time the observed state changes.
+**Action:** Always cache random or expensive mock data generation into a `@State` variable and generate it only once (e.g., during initialization or `onAppear`) rather than computing it inline within the render loop.
