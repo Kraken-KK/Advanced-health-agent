@@ -1,0 +1,3 @@
+## 2026-04-04 - Modern SwiftUI Feedback and Animations
+**Learning:** Using legacy haptic managers or explicit animations for basic feedback can be verbose. Modern SwiftUI (iOS 17+) provides built-in `.sensoryFeedback` and `.symbolEffect` modifiers that trigger automatically on state changes.
+**Action:** Leverage `.sensoryFeedback` and `.symbolEffect` to create effortless, state-driven micro-interactions without bloating the action closures. Ensure interactive elements like icon-only buttons remain accessible with `.accessibilityLabel` and `.accessibilityHidden` when conditionally moved off-screen.
