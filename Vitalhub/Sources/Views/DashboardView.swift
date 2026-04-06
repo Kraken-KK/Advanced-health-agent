@@ -2,6 +2,9 @@ import SwiftUI
 
 struct DashboardView: View {
     @ObservedObject var healthKitManager = HealthKitManager.shared
+    // Performance optimization: Cache random heights in State to prevent layout thrashing
+    // caused by continuous re-renders when healthKitManager updates.
+    @State private var mockGraphHeights: [CGFloat] = (0..<20).map { _ in CGFloat.random(in: 20...60) }
 
     var body: some View {
         ScrollView {
@@ -70,10 +73,10 @@ struct DashboardView: View {
 
                     // Mock Graph
                     HStack(spacing: 4) {
-                        ForEach(0..<20) { _ in
+                        ForEach(0..<20, id: \.self) { index in
                             RoundedRectangle(cornerRadius: 2)
                                 .fill(LinearGradient(gradient: Gradient(colors: [Color.red.opacity(0.3), Color.red]), startPoint: .bottom, endPoint: .top))
-                                .frame(height: CGFloat.random(in: 20...60))
+                                .frame(height: mockGraphHeights[index])
                         }
                     }
                     .frame(height: 70)
