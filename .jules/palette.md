@@ -1,0 +1,3 @@
+## 2026-04-06 - VoiceOver & Form Validation UX Insights
+**Learning:** When building custom interactive components and icon-only buttons in SwiftUI, explicitly adding VoiceOver accessibility labels ensures users relying on assistive technology aren't blocked. Additionally, combining disabled states with reduced opacity on submit buttons, along with proper keyboard navigation flows using FocusState, prevents form submission errors and provides necessary visual feedback.
+**Action:** Always pair .disabled() with visual indicators like .opacity() for custom buttons, use .submitLabel and .onSubmit for smooth keyboard navigation across fields, and mandate .accessibilityLabel on all icon-only interactive controls.
