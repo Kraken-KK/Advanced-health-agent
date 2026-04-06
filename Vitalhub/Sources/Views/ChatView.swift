@@ -27,6 +27,7 @@ struct ChatView: View {
                         Image(systemName: "xmark.circle.fill")
                             .font(.title)
                             .foregroundColor(.gray)
+                            .accessibilityLabel("Close Chat")
                     }
                 }
                 .padding()
@@ -60,6 +61,7 @@ struct ChatView: View {
                         Image(systemName: "mic.fill")
                             .font(.title2)
                             .foregroundColor(.blue)
+                            .accessibilityLabel("Voice Mode")
                     }
 
                     TextField("Ask Cobby anything...", text: $viewModel.userInput)
@@ -74,6 +76,7 @@ struct ChatView: View {
                         Image(systemName: "arrow.up.circle.fill")
                             .font(.title)
                             .foregroundColor(viewModel.userInput.isEmpty ? .gray : .blue)
+                            .accessibilityLabel("Send Message")
                     }
                     .disabled(viewModel.userInput.isEmpty)
                 }

@@ -1,11 +1,22 @@
 import SwiftUI
 
 struct AuthenticationView: View {
+    enum Field {
+        case email
+        case password
+    }
+
     @State private var email = ""
     @State private var password = ""
     @State private var isLogin = true
+    @FocusState private var focusedField: Field?
 
     @Binding var isAuthenticated: Bool
+
+    var isFormValid: Bool {
+        !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+        !password.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 
     var body: some View {
         ZStack {
@@ -30,12 +41,22 @@ struct AuthenticationView: View {
                         .cornerRadius(10)
                         .textContentType(.emailAddress)
                         .autocapitalization(.none)
+                        .focused($focusedField, equals: .email)
+                        .submitLabel(.next)
+                        .onSubmit {
+                            focusedField = .password
+                        }
 
                     SecureField("Password", text: $password)
                         .padding()
                         .background(Color.white.opacity(0.2))
                         .cornerRadius(10)
                         .textContentType(.password)
+                        .focused($focusedField, equals: .password)
+                        .submitLabel(.done)
+                        .onSubmit {
+                            focusedField = nil
+                        }
                 }
                 .padding(.horizontal)
 
@@ -55,6 +76,8 @@ struct AuthenticationView: View {
                                 .stroke(Color.white.opacity(0.5), lineWidth: 1)
                         )
                 }
+                .disabled(!isFormValid)
+                .opacity(isFormValid ? 1.0 : 0.5)
                 .padding(.horizontal)
 
                 Button(action: {
