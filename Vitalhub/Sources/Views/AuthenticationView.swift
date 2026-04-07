@@ -1,9 +1,12 @@
 import SwiftUI
 
 struct AuthenticationView: View {
+    enum Field { case email, password }
+
     @State private var email = ""
     @State private var password = ""
     @State private var isLogin = true
+    @FocusState private var focusedField: Field?
 
     @Binding var isAuthenticated: Bool
 
@@ -25,17 +28,23 @@ struct AuthenticationView: View {
 
                 VStack(spacing: 20) {
                     TextField("Email", text: $email)
+                        .focused($focusedField, equals: .email)
                         .padding()
                         .background(Color.white.opacity(0.2))
                         .cornerRadius(10)
                         .textContentType(.emailAddress)
                         .autocapitalization(.none)
+                        .submitLabel(.next)
+                        .onSubmit { focusedField = .password }
 
                     SecureField("Password", text: $password)
+                        .focused($focusedField, equals: .password)
                         .padding()
                         .background(Color.white.opacity(0.2))
                         .cornerRadius(10)
                         .textContentType(.password)
+                        .submitLabel(.done)
+                        .onSubmit { focusedField = nil }
                 }
                 .padding(.horizontal)
 
