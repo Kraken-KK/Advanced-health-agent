@@ -1,0 +1,3 @@
+## 2026-04-07 - Keyboard Navigation and Accessibility Micro-UX
+**Learning:** In SwiftUI forms, duplicating validation logic across modifiers like `.disabled` and `.opacity` clutters the `body`. Also, visually hiding elements via `.offset` doesn't remove them from screen readers.
+**Action:** Extracted validation logic into a computed `isFormValid` property to keep the view clean. Combined `@FocusState`, `.submitLabel`, and `.onSubmit` for seamless keyboard navigation. Added `.accessibilityHidden(isExpanded)` to the floating chat button so it is fully hidden from assistive technologies when visually off-screen.
