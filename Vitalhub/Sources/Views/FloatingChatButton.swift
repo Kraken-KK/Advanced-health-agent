@@ -24,7 +24,8 @@ struct FloatingChatButton: View {
                     }) {
                         Image(systemName: "bubble.left.and.bubble.right.fill")
                             .font(.system(size: 24))
-                            .foregroundColor(.white)
+                            .symbolEffect(.bounce, value: isExpanded)
+                            .foregroundStyle(.white)
                             .padding(20)
                             .background(
                                 Circle()
@@ -38,6 +39,8 @@ struct FloatingChatButton: View {
                                     .shadow(color: Color.blue.opacity(0.4), radius: 10, x: 0, y: 5)
                             )
                     }
+                    .accessibilityLabel("Chat")
+                    .accessibilityHidden(isExpanded)
                     .padding(.trailing, 20)
                     .padding(.bottom, 20)
                     .offset(x: isExpanded ? 100 : 0) // Hide when chat is open
