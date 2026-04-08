@@ -23,8 +23,9 @@ struct FloatingChatButton: View {
                         HapticsManager.shared.impact(style: .heavy)
                     }) {
                         Image(systemName: "bubble.left.and.bubble.right.fill")
+                            .symbolEffect(.bounce, value: isExpanded)
                             .font(.system(size: 24))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                             .padding(20)
                             .background(
                                 Circle()

@@ -1,9 +1,15 @@
 import SwiftUI
 
 struct AuthenticationView: View {
+    enum Field: Hashable {
+        case email
+        case password
+    }
+
     @State private var email = ""
     @State private var password = ""
     @State private var isLogin = true
+    @FocusState private var focusedField: Field?
 
     @Binding var isAuthenticated: Bool
 
@@ -25,6 +31,11 @@ struct AuthenticationView: View {
 
                 VStack(spacing: 20) {
                     TextField("Email", text: $email)
+                        .focused($focusedField, equals: .email)
+                        .submitLabel(.next)
+                        .onSubmit {
+                            focusedField = .password
+                        }
                         .padding()
                         .background(Color.white.opacity(0.2))
                         .cornerRadius(10)
@@ -32,6 +43,13 @@ struct AuthenticationView: View {
                         .autocapitalization(.none)
 
                     SecureField("Password", text: $password)
+                        .focused($focusedField, equals: .password)
+                        .submitLabel(isLogin ? .go : .join)
+                        .onSubmit {
+                            focusedField = nil
+                            HapticsManager.shared.impact(style: .medium)
+                            isAuthenticated = true
+                        }
                         .padding()
                         .background(Color.white.opacity(0.2))
                         .cornerRadius(10)
