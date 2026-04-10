@@ -1,0 +1,7 @@
+1. I will add a `SleepTrackerView` to allow users to log their sleep manually and see their sleep history. I'll add a Sleep Tracking entry point in the `MainTabView` inside `VitalhubApp.swift`.
+2. To support this, I'll add an `HKCategoryTypeIdentifier.sleepAnalysis` to both the read and write types in `HealthKitManager.swift` to enable fetching and saving sleep data to HealthKit.
+3. I'll add `fetchSleepAnalysis` to get sleep data.
+4. I'll implement `saveSleepAnalysis` method in `HealthKitManager.swift` to write sleep start and end times to HealthKit.
+5. In the Dashboard View, I'll display the latest sleep duration in the activity summary or near the quick actions.
+
+Let's do Apple native sleep tracking properly!

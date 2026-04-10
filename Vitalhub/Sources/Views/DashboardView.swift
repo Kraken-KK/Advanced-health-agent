@@ -48,6 +48,18 @@ struct DashboardView: View {
                             Text("Steps")
                                 .font(.caption)
                         }
+                        Spacer()
+                        VStack(alignment: .leading) {
+                            HStack {
+                                Image(systemName: "moon.zzz.fill")
+                                    .foregroundColor(.purple)
+                                Text(String(format: "%.1f h", healthKitManager.sleepDuration))
+                                    .font(.title2)
+                                    .fontWeight(.bold)
+                            }
+                            Text("Sleep")
+                                .font(.caption)
+                        }
                     }
                     .padding(.top, 5)
                 }
@@ -87,6 +99,7 @@ struct DashboardView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 15) {
                         QuickActionCard(title: "Log Water", icon: "drop.fill", color: .blue)
+                        QuickActionCard(title: "Log Sleep", icon: "moon.zzz.fill", color: .indigo)
                         QuickActionCard(title: "Log Meal", icon: "fork.knife", color: .green)
                         QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple)
                     }
