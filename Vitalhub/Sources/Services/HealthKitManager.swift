@@ -11,6 +11,7 @@ class HealthKitManager: ObservableObject {
     @Published var stepCount: Int = 0
     @Published var heartRate: Double = 0.0
     @Published var activeEnergy: Double = 0.0
+    @Published var sleepDuration: Double = 0.0
 
     // Types we want to read
     private let readTypes: Set<HKObjectType> = [
@@ -24,6 +25,7 @@ class HealthKitManager: ObservableObject {
         HKObjectType.quantityType(forIdentifier: .bloodPressureDiastolic)!,
         HKObjectType.quantityType(forIdentifier: .bloodGlucose)!,
         HKObjectType.quantityType(forIdentifier: .bodyTemperature)!,
+        HKObjectType.categoryType(forIdentifier: .sleepAnalysis)!,
         HKObjectType.characteristicType(forIdentifier: .dateOfBirth)!,
         HKObjectType.characteristicType(forIdentifier: .biologicalSex)!
     ]
@@ -35,7 +37,8 @@ class HealthKitManager: ObservableObject {
         HKObjectType.quantityType(forIdentifier: .bloodPressureSystolic)!,
         HKObjectType.quantityType(forIdentifier: .bloodPressureDiastolic)!,
         HKObjectType.quantityType(forIdentifier: .bloodGlucose)!,
-        HKObjectType.quantityType(forIdentifier: .bodyTemperature)!
+        HKObjectType.quantityType(forIdentifier: .bodyTemperature)!,
+        HKObjectType.categoryType(forIdentifier: .sleepAnalysis)!
     ]
 
     private init() {
@@ -64,6 +67,7 @@ class HealthKitManager: ObservableObject {
         fetchStepCount()
         fetchLatestHeartRate()
         fetchActiveEnergyBurned()
+        fetchSleepAnalysis()
     }
 
     private func fetchStepCount() {
@@ -184,6 +188,61 @@ class HealthKitManager: ObservableObject {
 
         healthStore.save(sample) { success, error in
             DispatchQueue.main.async {
+                completion(success, error)
+            }
+        }
+    }
+
+    private func fetchSleepAnalysis() {
+        guard let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else { return }
+
+        let sortDescriptor = NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)
+        // Fetch the last 7 days to find the most recent sleep
+        let startDate = Calendar.current.date(byAdding: .day, value: -7, to: Date())
+        let predicate = HKQuery.predicateForSamples(withStart: startDate, end: Date(), options: .strictStartDate)
+
+        let query = HKSampleQuery(sampleType: sleepType, predicate: predicate, limit: 30, sortDescriptors: [sortDescriptor]) { [weak self] _, samples, error in
+            guard let samples = samples as? [HKCategorySample] else {
+                return
+            }
+
+            // Calculate total sleep duration for the most recent night
+            // Grouping by day or just summing the latest contiguous block.
+            // For simplicity, we just take the sum of inBed or asleep states from the last 24 hours.
+            let last24Hours = Date().addingTimeInterval(-86400)
+            let recentSamples = samples.filter { $0.startDate >= last24Hours }
+
+            let totalSleepSeconds = recentSamples.reduce(0.0) { total, sample in
+                // Only count actual sleep states to avoid double-counting "inBed" overlapping with "asleep"
+                let isAsleep = sample.value == HKCategoryValueSleepAnalysis.asleep.rawValue ||
+                               sample.value == HKCategoryValueSleepAnalysis.asleepCore.rawValue ||
+                               sample.value == HKCategoryValueSleepAnalysis.asleepDeep.rawValue ||
+                               sample.value == HKCategoryValueSleepAnalysis.asleepREM.rawValue ||
+                               sample.value == HKCategoryValueSleepAnalysis.asleepUnspecified.rawValue
+
+                if isAsleep {
+                    return total + sample.endDate.timeIntervalSince(sample.startDate)
+                }
+                return total
+            }
+
+            DispatchQueue.main.async {
+                self?.sleepDuration = totalSleepSeconds / 3600.0 // Convert to hours
+            }
+        }
+
+        healthStore.execute(query)
+    }
+
+    func saveSleepAnalysis(startDate: Date, endDate: Date, completion: @escaping (Bool, Error?) -> Void) {
+        guard let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else { return }
+
+        // For writing, we typically use .asleepUnspecified or similar. We'll use asleepUnspecified
+        let sample = HKCategorySample(type: sleepType, value: HKCategoryValueSleepAnalysis.asleepUnspecified.rawValue, start: startDate, end: endDate)
+
+        healthStore.save(sample) { success, error in
+            DispatchQueue.main.async {
+                self.fetchSleepAnalysis()
                 completion(success, error)
             }
         }
