@@ -11,6 +11,7 @@ class HealthKitManager: ObservableObject {
     @Published var stepCount: Int = 0
     @Published var heartRate: Double = 0.0
     @Published var activeEnergy: Double = 0.0
+    @Published var mindfulMinutes: Double = 0.0
 
     // Types we want to read
     private let readTypes: Set<HKObjectType> = [
@@ -25,7 +26,8 @@ class HealthKitManager: ObservableObject {
         HKObjectType.quantityType(forIdentifier: .bloodGlucose)!,
         HKObjectType.quantityType(forIdentifier: .bodyTemperature)!,
         HKObjectType.characteristicType(forIdentifier: .dateOfBirth)!,
-        HKObjectType.characteristicType(forIdentifier: .biologicalSex)!
+        HKObjectType.characteristicType(forIdentifier: .biologicalSex)!,
+        HKObjectType.categoryType(forIdentifier: .mindfulSession)!
     ]
 
     // Types we want to write
@@ -35,7 +37,8 @@ class HealthKitManager: ObservableObject {
         HKObjectType.quantityType(forIdentifier: .bloodPressureSystolic)!,
         HKObjectType.quantityType(forIdentifier: .bloodPressureDiastolic)!,
         HKObjectType.quantityType(forIdentifier: .bloodGlucose)!,
-        HKObjectType.quantityType(forIdentifier: .bodyTemperature)!
+        HKObjectType.quantityType(forIdentifier: .bodyTemperature)!,
+        HKObjectType.categoryType(forIdentifier: .mindfulSession)!
     ]
 
     private init() {
@@ -64,6 +67,7 @@ class HealthKitManager: ObservableObject {
         fetchStepCount()
         fetchLatestHeartRate()
         fetchActiveEnergyBurned()
+        fetchMindfulMinutes()
     }
 
     private func fetchStepCount() {
@@ -184,6 +188,45 @@ class HealthKitManager: ObservableObject {
 
         healthStore.save(sample) { success, error in
             DispatchQueue.main.async {
+                completion(success, error)
+            }
+        }
+    }
+
+    private func fetchMindfulMinutes() {
+        guard let mindfulType = HKCategoryType.categoryType(forIdentifier: .mindfulSession) else { return }
+
+        let now = Date()
+        let startOfDay = Calendar.current.startOfDay(for: now)
+        let predicate = HKQuery.predicateForSamples(withStart: startOfDay, end: now, options: .strictStartDate)
+        let sortDescriptor = NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)
+
+        let query = HKSampleQuery(sampleType: mindfulType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: [sortDescriptor]) { [weak self] _, samples, error in
+            guard let samples = samples as? [HKCategorySample] else { return }
+
+            let totalTime = samples.reduce(0.0) { result, sample in
+                result + sample.endDate.timeIntervalSince(sample.startDate)
+            }
+
+            DispatchQueue.main.async {
+                self?.mindfulMinutes = totalTime / 60.0
+            }
+        }
+
+        healthStore.execute(query)
+    }
+
+    func saveMindfulSession(minutes: Double, date: Date = Date(), completion: @escaping (Bool, Error?) -> Void) {
+        guard let mindfulType = HKCategoryType.categoryType(forIdentifier: .mindfulSession) else { return }
+
+        let startDate = date.addingTimeInterval(-minutes * 60)
+        let sample = HKCategorySample(type: mindfulType, value: HKCategoryValue.notApplicable.rawValue, start: startDate, end: date)
+
+        healthStore.save(sample) { success, error in
+            DispatchQueue.main.async {
+                if success {
+                    self.fetchMindfulMinutes() // Refresh data
+                }
                 completion(success, error)
             }
         }
