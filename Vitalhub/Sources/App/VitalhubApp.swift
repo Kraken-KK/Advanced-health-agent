@@ -63,6 +63,11 @@ struct MainTabView: View {
                         Label("Diet", systemImage: "leaf.fill")
                     }
 
+                MindfulnessView()
+                    .tabItem {
+                        Label("Zen", systemImage: "wind")
+                    }
+
                 SettingsView()
                     .tabItem {
                         Label("Settings", systemImage: "gearshape.fill")
