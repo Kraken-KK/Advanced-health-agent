@@ -38,6 +38,11 @@ struct MainTabView: View {
                         Label("Today", systemImage: "square.grid.2x2.fill")
                     }
 
+                MindfulnessView()
+                    .tabItem {
+                        Label("Mindful", systemImage: "brain.head.profile")
+                    }
+
                 ReportsView()
                     .tabItem {
                         Label("Reports", systemImage: "chart.bar.doc.horizontal.fill")
