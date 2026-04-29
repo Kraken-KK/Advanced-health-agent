@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DashboardView: View {
     @ObservedObject var healthKitManager = HealthKitManager.shared
+    @State private var showMindfulness = false
 
     var body: some View {
         ScrollView {
@@ -86,9 +87,11 @@ struct DashboardView: View {
                 // Quick Actions
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 15) {
-                        QuickActionCard(title: "Log Water", icon: "drop.fill", color: .blue)
-                        QuickActionCard(title: "Log Meal", icon: "fork.knife", color: .green)
-                        QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple)
+                        QuickActionCard(title: "Log Water", icon: "drop.fill", color: .blue) {}
+                        QuickActionCard(title: "Log Meal", icon: "fork.knife", color: .green) {}
+                        QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple) {
+                            showMindfulness = true
+                        }
                     }
                     .padding(.horizontal)
                 }
@@ -116,6 +119,9 @@ struct DashboardView: View {
             .padding(.top)
         }
         .background(Theme.background)
+        .fullScreenCover(isPresented: $showMindfulness) {
+            MindfulnessView()
+        }
     }
 }
 
@@ -123,9 +129,11 @@ struct QuickActionCard: View {
     let title: String
     let icon: String
     let color: Color
+    let action: () -> Void
 
     var body: some View {
-        VStack {
+        Button(action: action) {
+            VStack {
             Image(systemName: icon)
                 .font(.title2)
                 .foregroundColor(color)
@@ -133,16 +141,18 @@ struct QuickActionCard: View {
                 .background(color.opacity(0.2))
                 .clipShape(Circle())
 
-            Text(title)
-                .font(.caption)
-                .fontWeight(.medium)
+                Text(title)
+                    .font(.caption)
+                    .fontWeight(.medium)
+                    .foregroundColor(.primary)
+            }
+            .padding()
+            .background(Color.white.opacity(0.1))
+            .cornerRadius(15)
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(Color.white.opacity(0.2), lineWidth: 1)
+            )
         }
-        .padding()
-        .background(Color.white.opacity(0.1))
-        .cornerRadius(15)
-        .overlay(
-            RoundedRectangle(cornerRadius: 15)
-                .stroke(Color.white.opacity(0.2), lineWidth: 1)
-        )
     }
 }
