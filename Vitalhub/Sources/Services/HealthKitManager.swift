@@ -11,6 +11,7 @@ class HealthKitManager: ObservableObject {
     @Published var stepCount: Int = 0
     @Published var heartRate: Double = 0.0
     @Published var activeEnergy: Double = 0.0
+    @Published var waterIntake: Double = 0.0
 
     // Types we want to read
     private let readTypes: Set<HKObjectType> = [
@@ -18,6 +19,7 @@ class HealthKitManager: ObservableObject {
         HKObjectType.quantityType(forIdentifier: .heartRate)!,
         HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)!,
         HKObjectType.quantityType(forIdentifier: .dietaryEnergyConsumed)!,
+        HKObjectType.quantityType(forIdentifier: .dietaryWater)!,
         HKObjectType.quantityType(forIdentifier: .height)!,
         HKObjectType.quantityType(forIdentifier: .bodyMass)!,
         HKObjectType.quantityType(forIdentifier: .bloodPressureSystolic)!,
@@ -31,6 +33,7 @@ class HealthKitManager: ObservableObject {
     // Types we want to write
     private let writeTypes: Set<HKSampleType> = [
         HKObjectType.quantityType(forIdentifier: .dietaryEnergyConsumed)!,
+        HKObjectType.quantityType(forIdentifier: .dietaryWater)!,
         HKObjectType.quantityType(forIdentifier: .bodyMass)!,
         HKObjectType.quantityType(forIdentifier: .bloodPressureSystolic)!,
         HKObjectType.quantityType(forIdentifier: .bloodPressureDiastolic)!,
@@ -64,6 +67,7 @@ class HealthKitManager: ObservableObject {
         fetchStepCount()
         fetchLatestHeartRate()
         fetchActiveEnergyBurned()
+        fetchWaterIntake()
     }
 
     private func fetchStepCount() {
@@ -81,6 +85,26 @@ class HealthKitManager: ObservableObject {
 
             DispatchQueue.main.async {
                 self?.stepCount = Int(sum.doubleValue(for: HKUnit.count()))
+            }
+        }
+
+        healthStore.execute(query)
+    }
+
+    private func fetchWaterIntake() {
+        guard let waterType = HKQuantityType.quantityType(forIdentifier: .dietaryWater) else { return }
+
+        let now = Date()
+        let startOfDay = Calendar.current.startOfDay(for: now)
+        let predicate = HKQuery.predicateForSamples(withStart: startOfDay, end: now, options: .strictStartDate)
+
+        let query = HKStatisticsQuery(quantityType: waterType, quantitySamplePredicate: predicate, options: .cumulativeSum) { [weak self] _, result, error in
+            guard let result = result, let sum = result.sumQuantity() else {
+                return
+            }
+
+            DispatchQueue.main.async {
+                self?.waterIntake = sum.doubleValue(for: HKUnit.literUnit(with: .milli))
             }
         }
 
@@ -133,6 +157,23 @@ class HealthKitManager: ObservableObject {
 
         healthStore.save(sample) { success, error in
             DispatchQueue.main.async {
+                completion(success, error)
+            }
+        }
+    }
+
+    // Save Water Intake
+    func saveWaterIntake(milliliters: Double, date: Date = Date(), completion: @escaping (Bool, Error?) -> Void) {
+        guard let type = HKQuantityType.quantityType(forIdentifier: .dietaryWater) else { return }
+
+        let quantity = HKQuantity(unit: HKUnit.literUnit(with: .milli), doubleValue: milliliters)
+        let sample = HKQuantitySample(type: type, quantity: quantity, start: date, end: date)
+
+        healthStore.save(sample) { success, error in
+            DispatchQueue.main.async {
+                if success {
+                    self.fetchWaterIntake()
+                }
                 completion(success, error)
             }
         }
