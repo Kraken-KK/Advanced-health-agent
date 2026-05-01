@@ -43,6 +43,11 @@ struct MainTabView: View {
                         Label("Reports", systemImage: "chart.bar.doc.horizontal.fill")
                     }
 
+                HydrationTrackerView()
+                    .tabItem {
+                        Label("Water", systemImage: "drop.fill")
+                    }
+
                 GoalsView()
                     .tabItem {
                         Label("Goals", systemImage: "target")
