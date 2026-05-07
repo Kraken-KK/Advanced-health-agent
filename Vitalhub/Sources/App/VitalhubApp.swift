@@ -58,6 +58,11 @@ struct MainTabView: View {
                          Label("Calories", systemImage: "flame.fill")
                      }
 
+                MindfulnessView()
+                    .tabItem {
+                        Label("Mindful", systemImage: "wind")
+                    }
+
                 DietPlannerView()
                     .tabItem {
                         Label("Diet", systemImage: "leaf.fill")
