@@ -67,6 +67,11 @@ struct MainTabView: View {
                     .tabItem {
                         Label("Settings", systemImage: "gearshape.fill")
                     }
+
+                MindfulnessView(isPresentedAsModal: false)
+                    .tabItem {
+                        Label("Mindful", systemImage: "aqi.medium")
+                    }
             }
             .accentColor(.purple)
 
