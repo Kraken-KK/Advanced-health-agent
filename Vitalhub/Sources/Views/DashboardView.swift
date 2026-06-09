@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DashboardView: View {
     @ObservedObject var healthKitManager = HealthKitManager.shared
+    @State private var showMindfulness = false
 
     var body: some View {
         ScrollView {
@@ -88,7 +89,13 @@ struct DashboardView: View {
                     HStack(spacing: 15) {
                         QuickActionCard(title: "Log Water", icon: "drop.fill", color: .blue)
                         QuickActionCard(title: "Log Meal", icon: "fork.knife", color: .green)
-                        QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple)
+
+                        Button {
+                            showMindfulness = true
+                        } label: {
+                            QuickActionCard(title: "Meditate", icon: "brain.head.profile", color: .purple)
+                        }
+                        .buttonStyle(PlainButtonStyle())
                     }
                     .padding(.horizontal)
                 }
@@ -116,6 +123,9 @@ struct DashboardView: View {
             .padding(.top)
         }
         .background(Theme.background)
+        .fullScreenCover(isPresented: $showMindfulness) {
+            MindfulnessView()
+        }
     }
 }
 
