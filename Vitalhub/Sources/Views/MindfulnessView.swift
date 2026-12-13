@@ -18,7 +18,7 @@ struct MindfulnessView: View {
 
     var body: some View {
         ZStack {
-            Theme.background.edgesIgnoringSafeArea(.all)
+            Theme.background.ignoresSafeArea()
 
             VStack(spacing: 40) {
                 // Header
