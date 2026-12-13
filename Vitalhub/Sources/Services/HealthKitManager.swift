@@ -25,7 +25,8 @@ class HealthKitManager: ObservableObject {
         HKObjectType.quantityType(forIdentifier: .bloodGlucose)!,
         HKObjectType.quantityType(forIdentifier: .bodyTemperature)!,
         HKObjectType.characteristicType(forIdentifier: .dateOfBirth)!,
-        HKObjectType.characteristicType(forIdentifier: .biologicalSex)!
+        HKObjectType.characteristicType(forIdentifier: .biologicalSex)!,
+        HKObjectType.categoryType(forIdentifier: .mindfulSession)!
     ]
 
     // Types we want to write
@@ -35,7 +36,8 @@ class HealthKitManager: ObservableObject {
         HKObjectType.quantityType(forIdentifier: .bloodPressureSystolic)!,
         HKObjectType.quantityType(forIdentifier: .bloodPressureDiastolic)!,
         HKObjectType.quantityType(forIdentifier: .bloodGlucose)!,
-        HKObjectType.quantityType(forIdentifier: .bodyTemperature)!
+        HKObjectType.quantityType(forIdentifier: .bodyTemperature)!,
+        HKObjectType.categoryType(forIdentifier: .mindfulSession)!
     ]
 
     private init() {
@@ -166,6 +168,19 @@ class HealthKitManager: ObservableObject {
         let unit = HKUnit(from: "mg/dL")
         let quantity = HKQuantity(unit: unit, doubleValue: value)
         let sample = HKQuantitySample(type: type, quantity: quantity, start: date, end: date)
+
+        healthStore.save(sample) { success, error in
+            DispatchQueue.main.async {
+                completion(success, error)
+            }
+        }
+    }
+
+    // Save Mindful Session
+    func saveMindfulSession(startDate: Date, endDate: Date, completion: @escaping (Bool, Error?) -> Void) {
+        guard let type = HKObjectType.categoryType(forIdentifier: .mindfulSession) else { return }
+
+        let sample = HKCategorySample(type: type, value: 0, start: startDate, end: endDate)
 
         healthStore.save(sample) { success, error in
             DispatchQueue.main.async {
